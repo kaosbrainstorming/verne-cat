@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · sin textos visibles en las imágenes */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos ni ampliación */
 (() => {
   "use strict";
 
@@ -54,7 +54,7 @@
       .ve-carousel {position:relative;min-width:0;width:100%;isolation:isolate;color:#14283d}
       .ve-stage {position:relative;aspect-ratio:1.77;overflow:hidden;border-radius:12px;background:#e8edf2}
       .ve-stage img {display:block;width:100%;height:100%;object-fit:cover;object-position:55% center}
-      .ve-arrow,.ve-pause,.ve-close,.ve-dialog-arrow {font:inherit;cursor:pointer;border:0;background:#fff;color:#123248;display:grid;place-items:center;box-shadow:0 2px 14px #132c4520}
+      .ve-arrow,.ve-pause {font:inherit;cursor:pointer;border:0;background:#fff;color:#123248;display:grid;place-items:center;box-shadow:0 2px 14px #132c4520}
       .ve-arrow {position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;font-size:30px;line-height:1;z-index:2}
       .ve-prev {left:12px}.ve-next {right:12px}
       .ve-controls {display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0 0}
@@ -62,7 +62,6 @@
       .ve-dot::after {content:"";width:9px;height:9px;border-radius:50%;background:#aabdc8}
       .ve-dot[aria-current="true"]::after {background:#007c89;outline:2px solid #fff;box-shadow:0 0 0 3px #007c89}
       .ve-pause {width:36px;height:36px;border-radius:50%;font-size:16px;margin-left:6px}
-      .ve-carousel-caption,.ve-dialog-title {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
       .ve-gallery {background:#eaf4f8;color:#14283d;padding:clamp(42px,6vw,82px) 0;scroll-margin-top:100px;position:relative;isolation:isolate}
       .ve-gallery .ve-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}
       .ve-gallery h2 {font-size:clamp(30px,3vw,44px);line-height:1.15;letter-spacing:-.045em;margin:0;color:#14283d}
@@ -70,17 +69,10 @@
       .ve-gallery .ve-copy {color:#526a79;margin:12px 0 0;max-width:680px;line-height:1.6}
       .ve-show-all {font:inherit;font-weight:700;font-size:14px;line-height:1.4;color:#076878;background:transparent;border:0;padding:10px 0;cursor:pointer;white-space:nowrap}
       .ve-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-      .ve-card {font:inherit;display:block;width:100%;text-align:left;color:#14283d;overflow:hidden;background:#fff;padding:0;border:1px solid #d9e5eb;border-radius:10px;box-shadow:0 2px 5px #14283d0c;cursor:zoom-in}
+      .ve-card {font:inherit;display:block;width:100%;text-align:left;color:#14283d;overflow:hidden;background:#fff;padding:0;border:1px solid #d9e5eb;border-radius:10px;box-shadow:0 2px 5px #14283d0c}
       .ve-card[hidden] {display:none}
       .ve-card img {width:100%;aspect-ratio:1.75;display:block;object-fit:cover;object-position:55% center;background:#e8edf2}
-      .ve-card:hover {box-shadow:0 6px 18px #14283d20}
-      .ve-dialog {padding:0;border:0;border-radius:12px;width:min(1100px,94vw);max-width:94vw;max-height:92vh;background:#f6fafc;color:#14283d;overflow:auto}
-      .ve-dialog::backdrop {background:#081a2ade}
-      .ve-dialog-bar {display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 16px}
-      .ve-close,.ve-dialog-arrow {width:42px;height:42px;border-radius:50%;font-size:25px;flex-shrink:0}
-      .ve-dialog img {display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#e7edf1}
-      .ve-dialog-footer {display:flex;justify-content:center;align-items:center;gap:20px;padding:12px}
-      .ve-carousel button:focus-visible,.ve-gallery button:focus-visible,.ve-dialog button:focus-visible {outline:3px solid #007c89;outline-offset:3px}
+      .ve-carousel button:focus-visible,.ve-gallery button:focus-visible {outline:3px solid #007c89;outline-offset:3px}
       @media(min-width:901px) {header .nav:has(.ve-project-link){gap:clamp(10px,1.6vw,24px)}header nav:has(.ve-project-link){gap:clamp(12px,1.7vw,23px)}}
       @media(max-width:1020px) {.ve-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
       @media(max-width:900px) {.hero-grid.ve-hero{grid-template-columns:1fr!important;gap:24px}.ve-carousel{max-width:720px;margin:auto}.ve-hero h1{font-size:clamp(36px,6vw,57px)}}
@@ -102,14 +94,12 @@
         <button type="button" class="ve-arrow ve-next" aria-label="${t("Imagen siguiente","Next image")}">›</button>
       </div>
       <div class="ve-controls"></div>
-      <p class="ve-carousel-caption" aria-live="off"></p>
     `;
     hero.classList.add("ve-hero");
     hero.append(carousel);
 
     const stage = carousel.querySelector("img");
     const controls = carousel.querySelector(".ve-controls");
-    const carouselCaption = carousel.querySelector(".ve-carousel-caption");
     let active = 0;
     let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timer;
@@ -134,8 +124,9 @@
       active = (n + featured.length) % featured.length;
       const i = featured[active];
       stage.src = url(i);
-      stage.alt = caption(i);
-      carouselCaption.textContent = caption(i);
+      stage.alt = "";
+      stage.setAttribute("role", "img");
+      stage.setAttribute("aria-label", caption(i));
       dots.forEach((dot, k) => dot.setAttribute("aria-current", String(k === active)));
     }
 
@@ -151,7 +142,6 @@
       toggle.textContent = paused ? "▶" : "Ⅱ";
       toggle.setAttribute("aria-label", label);
       toggle.title = label;
-      carouselCaption.setAttribute("aria-live", paused ? "polite" : "off");
       restart();
     }
 
@@ -197,74 +187,22 @@
     `;
     services.after(section);
 
-    const dialog = document.createElement("dialog");
-    dialog.className = "ve-dialog";
-    dialog.setAttribute("aria-labelledby", "ve-dialog-title");
-    dialog.innerHTML = `
-      <div class="ve-dialog-bar">
-        <p class="ve-dialog-title" id="ve-dialog-title"></p>
-        <button type="button" class="ve-close" aria-label="${t("Cerrar", "Close")}">×</button>
-      </div>
-      <img alt="">
-      <div class="ve-dialog-footer">
-        <button type="button" class="ve-dialog-arrow ve-dialog-prev" aria-label="${t("Imagen anterior", "Previous image")}">‹</button>
-        <span class="ve-count" aria-live="polite"></span>
-        <button type="button" class="ve-dialog-arrow ve-dialog-next" aria-label="${t("Imagen siguiente", "Next image")}">›</button>
-      </div>
-    `;
-    document.body.append(dialog);
-
-    const full = dialog.querySelector("img");
-    let current = 0;
-    let trigger = null;
-    function enlarge(i) {
-      current = (i + images.length) % images.length;
-      full.src = url(current);
-      full.alt = caption(current);
-      dialog.querySelector(".ve-dialog-title").textContent = caption(current);
-      dialog.querySelector(".ve-count").textContent = (current + 1) + " / " + images.length;
-    }
-
-    function openImage(i, button) {
-      pause();
-      trigger = button;
-      enlarge(i);
-      dialog.showModal();
-      dialog.querySelector(".ve-close").focus();
-    }
-
-    dialog.querySelector(".ve-close").addEventListener("click", () => dialog.close());
-    dialog.querySelector(".ve-dialog-prev").addEventListener("click", () => enlarge(current - 1));
-    dialog.querySelector(".ve-dialog-next").addEventListener("click", () => enlarge(current + 1));
-    dialog.addEventListener("click", e => {
-      if (e.target === dialog) {
-        const r = dialog.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-      }
-    });
-    dialog.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); enlarge(current - 1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); enlarge(current + 1); }
-    });
-    dialog.addEventListener("close", () => { if (trigger) trigger.focus(); });
-
     const order = [1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11];
     const grid = section.querySelector(".ve-grid");
     const cards = order.map((i, n) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "ve-card";
-      button.hidden = n >= 4;
-      button.setAttribute("aria-label", t("Ampliar: ", "Enlarge: ") + caption(i));
+      const card = document.createElement("div");
+      card.className = "ve-card";
+      card.hidden = n >= 4;
       const img = document.createElement("img");
       img.src = url(i);
-      img.alt = caption(i);
+      img.alt = "";
+      img.setAttribute("role", "img");
+      img.setAttribute("aria-label", caption(i));
       img.loading = "lazy";
       img.decoding = "async";
-      button.append(img);
-      button.addEventListener("click", () => openImage(i, button));
-      grid.append(button);
-      return button;
+      card.append(img);
+      grid.append(card);
+      return card;
     });
 
     const all = section.querySelector(".ve-show-all");
