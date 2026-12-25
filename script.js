@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos ni ampliación */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos, sin ampliación y sin botón de play */
 (() => {
   "use strict";
 
@@ -54,14 +54,13 @@
       .ve-carousel {position:relative;min-width:0;width:100%;isolation:isolate;color:#14283d}
       .ve-stage {position:relative;aspect-ratio:1.77;overflow:hidden;border-radius:12px;background:#e8edf2}
       .ve-stage img {display:block;width:100%;height:100%;object-fit:cover;object-position:55% center}
-      .ve-arrow,.ve-pause {font:inherit;cursor:pointer;border:0;background:#fff;color:#123248;display:grid;place-items:center;box-shadow:0 2px 14px #132c4520}
+      .ve-arrow {font:inherit;cursor:pointer;border:0;background:#fff;color:#123248;display:grid;place-items:center;box-shadow:0 2px 14px #132c4520}
       .ve-arrow {position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;font-size:30px;line-height:1;z-index:2}
       .ve-prev {left:12px}.ve-next {right:12px}
       .ve-controls {display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0 0}
       .ve-dot {border:0;background:transparent;cursor:pointer;width:22px;height:28px;display:grid;place-items:center;padding:0}
       .ve-dot::after {content:"";width:9px;height:9px;border-radius:50%;background:#aabdc8}
       .ve-dot[aria-current="true"]::after {background:#007c89;outline:2px solid #fff;box-shadow:0 0 0 3px #007c89}
-      .ve-pause {width:36px;height:36px;border-radius:50%;font-size:16px;margin-left:6px}
       .ve-gallery {background:#eaf4f8;color:#14283d;padding:clamp(42px,6vw,82px) 0;scroll-margin-top:100px;position:relative;isolation:isolate}
       .ve-gallery .ve-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}
       .ve-gallery h2 {font-size:clamp(30px,3vw,44px);line-height:1.15;letter-spacing:-.045em;margin:0;color:#14283d}
@@ -115,11 +114,6 @@
       return dot;
     });
 
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "ve-pause";
-    controls.append(toggle);
-
     function show(n) {
       active = (n + featured.length) % featured.length;
       const i = featured[active];
@@ -137,17 +131,8 @@
       }
     }
 
-    function syncPause() {
-      const label = paused ? t("Reanudar carrusel", "Resume carousel") : t("Pausar carrusel", "Pause carousel");
-      toggle.textContent = paused ? "▶" : "Ⅱ";
-      toggle.setAttribute("aria-label", label);
-      toggle.title = label;
-      restart();
-    }
+    function pause() { paused = true; restart(); }
 
-    function pause() { paused = true; syncPause(); }
-
-    toggle.addEventListener("click", () => { paused = !paused; syncPause(); });
     carousel.querySelector(".ve-prev").addEventListener("click", () => { pause(); show(active - 1); });
     carousel.querySelector(".ve-next").addEventListener("click", () => { pause(); show(active + 1); });
     carousel.addEventListener("mouseenter", () => { hovering = true; restart(); });
@@ -156,7 +141,7 @@
     carousel.addEventListener("focusout", () => setTimeout(restart, 0));
     document.addEventListener("visibilitychange", restart);
     show(0);
-    syncPause();
+    restart();
 
     // Botón secundario al portfolio, manteniendo el enlace de contacto del menú.
     const actions = hero.querySelector(".actions");
