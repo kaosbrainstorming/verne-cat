@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /images/
+Disallow: /verne-simbolo-transparente.png
+
 Sitemap: https://www.verne.cat/sitemap.xml
+Sitemap: https://www.verne.cat/sitemap-imagenes.xml
