@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos, sin ampliación y sin botón de play */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos, sin ampliación, sin play y con Ver más */
 (() => {
   "use strict";
 
@@ -165,7 +165,7 @@
             <h2>${t("Del concepto a la solución", "From concept to solution")}</h2>
             <p class="ve-copy">${t("Diseño mecánico, modelado CAD y desarrollo de soluciones técnicas.", "Mechanical design, CAD modelling and technical solution development.")}</p>
           </div>
-          <button type="button" class="ve-show-all" aria-expanded="false" aria-controls="ve-project-grid">${t("Ver todos los proyectos", "View all projects")} →</button>
+          <button type="button" class="ve-show-all" aria-expanded="false" aria-controls="ve-project-grid">${t("Ver más", "View more")} →</button>
         </div>
         <div class="ve-grid" id="ve-project-grid"></div>
       </div>
@@ -195,7 +195,7 @@
       const expanded = all.getAttribute("aria-expanded") !== "true";
       all.setAttribute("aria-expanded", String(expanded));
       cards.forEach((card, i) => { card.hidden = !expanded && i >= 4; });
-      all.textContent = expanded ? t("Ver menos ↑", "Show fewer ↑") : t("Ver todos los proyectos →", "View all projects →");
+      all.textContent = expanded ? t("Ver menos ↑", "Show fewer ↑") : t("Ver más →", "View more →");
     });
 
     if (location.hash === "#" + id) {
