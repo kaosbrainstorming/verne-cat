@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · sin textos visibles en las imágenes */
 (() => {
   "use strict";
 
@@ -62,7 +62,7 @@
       .ve-dot::after {content:"";width:9px;height:9px;border-radius:50%;background:#aabdc8}
       .ve-dot[aria-current="true"]::after {background:#007c89;outline:2px solid #fff;box-shadow:0 0 0 3px #007c89}
       .ve-pause {width:36px;height:36px;border-radius:50%;font-size:16px;margin-left:6px}
-      .ve-carousel-caption {font:inherit;font-weight:600;font-size:13px;line-height:1.5;text-align:center;margin:5px 0 0;color:inherit}
+      .ve-carousel-caption,.ve-dialog-title {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
       .ve-gallery {background:#eaf4f8;color:#14283d;padding:clamp(42px,6vw,82px) 0;scroll-margin-top:100px;position:relative;isolation:isolate}
       .ve-gallery .ve-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}
       .ve-gallery h2 {font-size:clamp(30px,3vw,44px);line-height:1.15;letter-spacing:-.045em;margin:0;color:#14283d}
@@ -73,13 +73,10 @@
       .ve-card {font:inherit;display:block;width:100%;text-align:left;color:#14283d;overflow:hidden;background:#fff;padding:0;border:1px solid #d9e5eb;border-radius:10px;box-shadow:0 2px 5px #14283d0c;cursor:zoom-in}
       .ve-card[hidden] {display:none}
       .ve-card img {width:100%;aspect-ratio:1.75;display:block;object-fit:cover;object-position:55% center;background:#e8edf2}
-      .ve-card span {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;font-weight:650;font-size:13px;line-height:1.4;min-height:54px}
-      .ve-card span::after {content:"↗";color:#087f89;font-size:17px}
       .ve-card:hover {box-shadow:0 6px 18px #14283d20}
       .ve-dialog {padding:0;border:0;border-radius:12px;width:min(1100px,94vw);max-width:94vw;max-height:92vh;background:#f6fafc;color:#14283d;overflow:auto}
       .ve-dialog::backdrop {background:#081a2ade}
-      .ve-dialog-bar {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
-      .ve-dialog-title {font-weight:700;margin:0}
+      .ve-dialog-bar {display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 16px}
       .ve-close,.ve-dialog-arrow {width:42px;height:42px;border-radius:50%;font-size:25px;flex-shrink:0}
       .ve-dialog img {display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#e7edf1}
       .ve-dialog-footer {display:flex;justify-content:center;align-items:center;gap:20px;padding:12px}
@@ -87,7 +84,7 @@
       @media(min-width:901px) {header .nav:has(.ve-project-link){gap:clamp(10px,1.6vw,24px)}header nav:has(.ve-project-link){gap:clamp(12px,1.7vw,23px)}}
       @media(max-width:1020px) {.ve-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
       @media(max-width:900px) {.hero-grid.ve-hero{grid-template-columns:1fr!important;gap:24px}.ve-carousel{max-width:720px;margin:auto}.ve-hero h1{font-size:clamp(36px,6vw,57px)}}
-      @media(max-width:650px) {.ve-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ve-gallery .ve-heading{align-items:flex-start;flex-direction:column;gap:8px}.ve-card span{font-size:12px;padding:10px;min-height:58px}.ve-arrow{width:36px;height:36px}}
+      @media(max-width:650px) {.ve-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ve-gallery .ve-heading{align-items:flex-start;flex-direction:column;gap:8px}.ve-arrow{width:36px;height:36px}}
       @media(max-width:350px) {.ve-grid{grid-template-columns:1fr}.ve-dot{width:16px}}
     `;
     document.head.append(style);
@@ -264,9 +261,7 @@
       img.alt = caption(i);
       img.loading = "lazy";
       img.decoding = "async";
-      const label = document.createElement("span");
-      label.textContent = caption(i);
-      button.append(img, label);
+      button.append(img);
       button.addEventListener("click", () => openImage(i, button));
       grid.append(button);
       return button;
