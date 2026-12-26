@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · carrusel automático sin play · Ver más */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · carrusel deslizante automático R02 · Ver más */
 (() => {
   "use strict";
 
@@ -53,7 +53,8 @@
       .ve-hero .hero-foot {display:none!important}
       .ve-carousel {position:relative;min-width:0;width:100%;isolation:isolate;color:#14283d}
       .ve-stage {position:relative;aspect-ratio:1.77;overflow:hidden;border-radius:12px;background:#e8edf2}
-      .ve-stage img {display:block;width:100%;height:100%;object-fit:cover;object-position:55% center}
+      .ve-track {position:absolute;inset:0;display:flex;width:100%;height:100%;transform:translateX(-100%);will-change:transform}
+      .ve-track .ve-slide {flex:0 0 100%;min-width:0;display:block;width:100%;height:100%;object-fit:cover;object-position:55% center}
       .ve-arrow {font:inherit;cursor:pointer;border:0;background:#fff;color:#123248;display:grid;place-items:center;box-shadow:0 2px 14px #132c4520}
       .ve-arrow {position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;font-size:30px;line-height:1;z-index:2}
       .ve-prev {left:12px}.ve-next {right:12px}
@@ -88,7 +89,7 @@
     carousel.setAttribute("aria-label", t("Proyectos destacados", "Featured projects"));
     carousel.innerHTML = `
       <div class="ve-stage">
-        <img alt="" fetchpriority="high" decoding="async">
+        <div class="ve-track"></div>
         <button type="button" class="ve-arrow ve-prev" aria-label="${t("Imagen anterior","Previous image")}">‹</button>
         <button type="button" class="ve-arrow ve-next" aria-label="${t("Imagen siguiente","Next image")}">›</button>
       </div>
@@ -97,12 +98,34 @@
     hero.classList.add("ve-hero");
     hero.append(carousel);
 
-    const stage = carousel.querySelector("img");
+    const track = carousel.querySelector(".ve-track");
     const controls = carousel.querySelector(".ve-controls");
-    let active = 0;
+    const count = featured.length;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const delay = 6000;
+    const duration = 650;
+    let active = 0;
+    let position = 1;
+    let moving = false;
     let timer;
-    let hovering = false;
+    let finishTimer;
+
+    // Copias de los extremos para un bucle continuo en ambas direcciones.
+    const slideIndices = [featured[count - 1], ...featured, featured[0]];
+    const slides = slideIndices.map((i, n) => {
+      const img = document.createElement("img");
+      img.className = "ve-slide";
+      img.src = url(i);
+      img.alt = "";
+      img.decoding = "async";
+      img.loading = "eager";
+      img.setAttribute("role", "img");
+      img.setAttribute("aria-label", caption(i));
+      img.setAttribute("aria-hidden", n === 1 ? "false" : "true");
+      if (n === 1) img.fetchPriority = "high";
+      track.append(img);
+      return img;
+    });
 
     const dots = featured.map((i, n) => {
       const dot = document.createElement("button");
@@ -114,32 +137,74 @@
       return dot;
     });
 
-    function show(n) {
-      active = (n + featured.length) % featured.length;
-      const i = featured[active];
-      stage.src = url(i);
-      stage.alt = "";
-      stage.setAttribute("role", "img");
-      stage.setAttribute("aria-label", caption(i));
-      dots.forEach((dot, k) => dot.setAttribute("aria-current", String(k === active)));
+    function syncIndicators() {
+      slides.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== active + 1)));
+      dots.forEach((dot, n) => dot.setAttribute("aria-current", String(n === active)));
+    }
+
+    function snap(index) {
+      track.style.transition = "none";
+      track.style.transform = "translateX(" + (-100 * index) + "%)";
+      position = index;
+    }
+
+    function finish() {
+      if (!moving) return;
+      clearTimeout(finishTimer);
+      if (position === 0 || position === count + 1) snap(active + 1);
+      moving = false;
+    }
+
+    function show(n, direction = 0) {
+      if (moving) return;
+      const next = ((n % count) + count) % count;
+      if (next === active) return;
+      let target = next + 1;
+      if (direction > 0 && active === count - 1 && next === 0) target = count + 1;
+      if (direction < 0 && active === 0 && next === count - 1) target = 0;
+      active = next;
+      syncIndicators();
+
+      // La preferencia de movimiento reducido elimina la animación,
+      // pero no desactiva el avance automático de las imágenes.
+      if (reducedMotion.matches) {
+        snap(active + 1);
+        return;
+      }
+      moving = true;
+      // Garantiza que el salto sin animación del bucle ya se ha aplicado.
+      void track.offsetWidth;
+      track.style.transition = "transform " + duration + "ms cubic-bezier(.22,.61,.36,1)";
+      position = target;
+      track.style.transform = "translateX(" + (-100 * target) + "%)";
+      // Respaldo por si el navegador no emite transitionend.
+      finishTimer = setTimeout(finish, duration + 120);
     }
 
     function restart() {
       clearInterval(timer);
-      if (!reducedMotion.matches && !hovering && !document.hidden && !carousel.querySelector(":focus-visible")) {
-        timer = setInterval(() => show(active + 1), 6000);
+      // El puntero sobre la imagen ya no detiene la reproducción.
+      // Se pausa solo cuando la pestaña está oculta o hay foco de teclado.
+      if (!document.hidden && !carousel.querySelector(":focus-visible")) {
+        timer = setInterval(() => show(active + 1, 1), delay);
       }
     }
 
-    carousel.querySelector(".ve-prev").addEventListener("click", () => { show(active - 1); restart(); });
-    carousel.querySelector(".ve-next").addEventListener("click", () => { show(active + 1); restart(); });
-    carousel.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; restart(); } });
-    carousel.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; restart(); } });
+    track.addEventListener("transitionend", e => {
+      if (e.target === track && e.propertyName === "transform") finish();
+    });
+    carousel.querySelector(".ve-prev").addEventListener("click", () => { show(active - 1, -1); restart(); });
+    carousel.querySelector(".ve-next").addEventListener("click", () => { show(active + 1, 1); restart(); });
     carousel.addEventListener("focusin", restart);
     carousel.addEventListener("focusout", () => setTimeout(restart, 0));
     document.addEventListener("visibilitychange", restart);
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", restart);
-    show(0);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", () => {
+      finish();
+      snap(active + 1);
+      restart();
+    });
+    snap(1);
+    syncIndicators();
     restart();
 
     // Botón secundario al portfolio, manteniendo el enlace de contacto del menú.
