@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos, sin ampliación, sin play y con Ver más */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · carrusel automático sin play · Ver más */
 (() => {
   "use strict";
 
@@ -100,7 +100,7 @@
     const stage = carousel.querySelector("img");
     const controls = carousel.querySelector(".ve-controls");
     let active = 0;
-    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let timer;
     let hovering = false;
 
@@ -109,7 +109,7 @@
       dot.type = "button";
       dot.className = "ve-dot";
       dot.setAttribute("aria-label", caption(i));
-      dot.addEventListener("click", () => { pause(); show(n); });
+      dot.addEventListener("click", () => { show(n); restart(); });
       controls.append(dot);
       return dot;
     });
@@ -126,20 +126,19 @@
 
     function restart() {
       clearInterval(timer);
-      if (!paused && !hovering && !document.hidden && !carousel.contains(document.activeElement)) {
+      if (!reducedMotion.matches && !hovering && !document.hidden && !carousel.querySelector(":focus-visible")) {
         timer = setInterval(() => show(active + 1), 6000);
       }
     }
 
-    function pause() { paused = true; restart(); }
-
-    carousel.querySelector(".ve-prev").addEventListener("click", () => { pause(); show(active - 1); });
-    carousel.querySelector(".ve-next").addEventListener("click", () => { pause(); show(active + 1); });
-    carousel.addEventListener("mouseenter", () => { hovering = true; restart(); });
-    carousel.addEventListener("mouseleave", () => { hovering = false; restart(); });
+    carousel.querySelector(".ve-prev").addEventListener("click", () => { show(active - 1); restart(); });
+    carousel.querySelector(".ve-next").addEventListener("click", () => { show(active + 1); restart(); });
+    carousel.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; restart(); } });
+    carousel.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; restart(); } });
     carousel.addEventListener("focusin", restart);
     carousel.addEventListener("focusout", () => setTimeout(restart, 0));
     document.addEventListener("visibilitychange", restart);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", restart);
     show(0);
     restart();
 
