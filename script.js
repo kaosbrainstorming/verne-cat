@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · banner deslizante automático R05 · Ver más */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · banner y galería deslizantes automáticos R06 */
 (() => {
   "use strict";
 
@@ -78,10 +78,8 @@
       .ve-gallery h2 {font-size:clamp(30px,3vw,44px);line-height:1.15;letter-spacing:-.045em;margin:0;color:#14283d}
       .ve-gallery .section-label {color:#087f89;margin:0 0 10px}
       .ve-gallery .ve-copy {color:#526a79;margin:12px 0 0;max-width:680px;line-height:1.6}
-      .ve-show-all {font:inherit;font-weight:700;font-size:14px;line-height:1.4;color:#076878;background:transparent;border:0;padding:10px 0;cursor:pointer;white-space:nowrap}
       .ve-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
       .ve-card {font:inherit;display:block;width:100%;text-align:left;color:#14283d;overflow:hidden;background:#fff;padding:0;border:1px solid #d9e5eb;border-radius:10px;box-shadow:0 2px 5px #14283d0c}
-      .ve-card[hidden] {display:none}
       .ve-card img {width:100%;aspect-ratio:1.75;display:block;object-fit:cover;object-position:55% center;background:#e8edf2}
       .ve-carousel button:focus-visible,.ve-gallery button:focus-visible {outline:3px solid #007c89;outline-offset:3px}
       @media(min-width:901px) {header .nav:has(.ve-project-link){gap:clamp(10px,1.6vw,24px)}header nav:has(.ve-project-link){gap:clamp(12px,1.7vw,23px)}}
@@ -229,7 +227,7 @@
       actions.append(projectButton);
     }
 
-    // Galería con las ocho imágenes nuevas, insertada después de los servicios.
+    // Galería de proyectos: ocho originales, desplazamiento horizontal continuo.
     const section = document.createElement("section");
     section.id = id;
     section.className = "ve-gallery";
@@ -241,35 +239,142 @@
             <h2>${t("Del concepto a la solución", "From concept to solution")}</h2>
             <p class="ve-copy">${t("Diseño mecánico, modelado CAD y desarrollo de soluciones técnicas.", "Mechanical design, CAD modelling and technical solution development.")}</p>
           </div>
-          <button type="button" class="ve-show-all" aria-expanded="false" aria-controls="ve-project-grid">${t("Ver más", "View more")} →</button>
         </div>
-        <div class="ve-grid" id="ve-project-grid"></div>
+        <div class="ve-project-carousel" role="region" aria-label="${t("Galería de proyectos", "Project gallery")}" tabindex="0">
+          <div class="ve-project-viewport">
+            <div class="ve-project-track" id="ve-project-grid"></div>
+          </div>
+          <button type="button" class="ve-project-arrow ve-project-prev" aria-label="${t("Imagen anterior", "Previous image")}">‹</button>
+          <button type="button" class="ve-project-arrow ve-project-next" aria-label="${t("Imagen siguiente", "Next image")}">›</button>
+        </div>
       </div>
     `;
     services.after(section);
 
-    const grid = section.querySelector(".ve-grid");
-    const cards = processImages.map(([file, es, english], n) => {
+    const gallery = section.querySelector(".ve-project-carousel");
+    const viewport = gallery.querySelector(".ve-project-viewport");
+    const galleryTrack = gallery.querySelector(".ve-project-track");
+    const galleryCount = processImages.length;
+    const cloneCount = 4;
+    const galleryDuration = 650;
+    const galleryDelay = 4000;
+    let galleryActive = 0;
+    let galleryPosition = cloneCount;
+    let galleryMoving = false;
+    let galleryTimer;
+    let galleryFinishTimer;
+    let galleryVisible = !("IntersectionObserver" in window);
+    let touchStart = null;
+
+    // Copias a ambos lados para que el paso de 8 a 1 no deje huecos.
+    const indexes = Array.from({length: galleryCount + cloneCount * 2},
+      (_, n) => (n - cloneCount + galleryCount) % galleryCount);
+    const galleryCards = indexes.map((i, n) => {
+      const [file, es, english] = processImages[i];
+      const clone = n < cloneCount || n >= galleryCount + cloneCount;
       const card = document.createElement("div");
       card.className = "ve-card";
-      card.hidden = n >= 4;
+      if (clone) card.setAttribute("aria-hidden", "true");
       const img = document.createElement("img");
       img.src = new URL("images/process/" + file, root).href;
-      img.alt = t(es, english);
-      img.loading = "lazy";
+      img.alt = clone ? "" : t(es, english);
+      img.loading = "eager";
       img.decoding = "async";
       card.append(img);
-      grid.append(card);
+      galleryTrack.append(card);
       return card;
     });
 
-    const all = section.querySelector(".ve-show-all");
-    all.addEventListener("click", () => {
-      const expanded = all.getAttribute("aria-expanded") !== "true";
-      all.setAttribute("aria-expanded", String(expanded));
-      cards.forEach((card, i) => { card.hidden = !expanded && i >= 4; });
-      all.textContent = expanded ? t("Ver menos ↑", "Show fewer ↑") : t("Ver más →", "View more →");
+    function galleryOffset(index) {
+      return galleryCards[index].offsetLeft - galleryCards[0].offsetLeft;
+    }
+    function gallerySnap(index) {
+      galleryTrack.style.transition = "none";
+      galleryTrack.style.transform = "translate3d(" + (-galleryOffset(index)) + "px,0,0)";
+      galleryPosition = index;
+    }
+    function galleryFinish() {
+      if (!galleryMoving) return;
+      clearTimeout(galleryFinishTimer);
+      if (galleryPosition < cloneCount || galleryPosition >= cloneCount + galleryCount) {
+        gallerySnap(cloneCount + galleryActive);
+      }
+      galleryMoving = false;
+    }
+    function galleryStep(direction) {
+      if (galleryMoving) return;
+      galleryActive = (galleryActive + direction + galleryCount) % galleryCount;
+      if (direction === 1 && galleryActive === 0) {
+        galleryPosition = cloneCount + galleryCount;
+      } else if (direction === -1 && galleryActive === galleryCount - 1) {
+        galleryPosition = cloneCount - 1;
+      } else {
+        galleryPosition = cloneCount + galleryActive;
+      }
+      if (reducedMotion.matches) {
+        gallerySnap(cloneCount + galleryActive);
+        return;
+      }
+      galleryMoving = true;
+      void galleryTrack.offsetWidth;
+      galleryTrack.style.transition = "transform " + galleryDuration + "ms cubic-bezier(.22,.61,.36,1)";
+      galleryTrack.style.transform = "translate3d(" + (-galleryOffset(galleryPosition)) + "px,0,0)";
+      galleryFinishTimer = setTimeout(galleryFinish, galleryDuration + 120);
+    }
+    function galleryRestart() {
+      clearInterval(galleryTimer);
+      if (galleryVisible && !document.hidden && !reducedMotion.matches && !gallery.matches(":focus-visible") && !gallery.querySelector(":focus-visible")) {
+        galleryTimer = setInterval(() => galleryStep(1), galleryDelay);
+      }
+    }
+    function galleryResize() {
+      galleryFinish();
+      gallerySnap(cloneCount + galleryActive);
+    }
+    galleryTrack.addEventListener("transitionend", e => {
+      if (e.target === galleryTrack && e.propertyName === "transform") galleryFinish();
     });
+    gallery.querySelector(".ve-project-prev").addEventListener("click", () => { galleryStep(-1); galleryRestart(); });
+    gallery.querySelector(".ve-project-next").addEventListener("click", () => { galleryStep(1); galleryRestart(); });
+    gallery.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        galleryStep(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    viewport.addEventListener("pointerdown", e => {
+      if (e.pointerType === "touch" || e.pointerType === "pen") touchStart = {x:e.clientX, y:e.clientY};
+    });
+    viewport.addEventListener("pointerup", e => {
+      if (!touchStart) return;
+      const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+        galleryStep(dx < 0 ? 1 : -1);
+        galleryRestart();
+      }
+    });
+    viewport.addEventListener("pointercancel", () => { touchStart = null; });
+    gallery.addEventListener("focusin", galleryRestart);
+    gallery.addEventListener("focusout", () => setTimeout(galleryRestart, 0));
+    document.addEventListener("visibilitychange", galleryRestart);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", () => {
+      galleryResize();
+      galleryRestart();
+    });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(galleryResize).observe(viewport);
+    } else {
+      window.addEventListener("resize", galleryResize);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries => {
+        galleryVisible = entries[0].isIntersecting;
+        galleryRestart();
+      }, {threshold:0.1}).observe(gallery);
+    }
+    gallerySnap(cloneCount);
+    galleryRestart();
 
     if (location.hash === "#" + id) {
       requestAnimationFrame(() => section.scrollIntoView());

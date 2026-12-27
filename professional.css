@@ -56,8 +56,6 @@ main .ve-gallery{background:#163646;color:#fff;padding:80px 0 90px}
 main .ve-gallery h2{color:#fff;font-size:clamp(32px,3.2vw,47px)}
 main .ve-gallery .section-label{color:#83d3d8}
 main .ve-gallery .ve-copy{color:#c6d5dc}
-main .ve-gallery .ve-show-all{color:#fff;border:1px solid #6f8796;border-radius:3px;padding:12px 20px}
-main .ve-gallery .ve-show-all:hover{background:#254959}
 main .ve-gallery .ve-grid{gap:16px}
 main .ve-gallery .ve-card{border:1px solid #68808c;border-radius:3px;box-shadow:none;background:#e7eaed}
 main .ve-gallery .ve-card img{aspect-ratio:2.05;object-fit:contain;object-position:center}
@@ -189,4 +187,50 @@ main > .ve-banner .ve-controls:focus-within {
 }
 @media (max-width:620px) {
     main > .ve-banner .ve-stage { height: clamp(88px, 25vw, 124px); }
+}
+
+/* R06 — galería deslizante independiente, sin indicadores visibles. */
+.ve-project-carousel {
+    position: relative; min-width: 0;
+    --gallery-gap: 16px;
+    --gallery-card-width: calc((100% - 3 * var(--gallery-gap)) / 4);
+}
+.ve-project-viewport {overflow: hidden; touch-action: pan-y;}
+.ve-project-track {
+    position: relative; display: flex; width: 100%; gap: var(--gallery-gap);
+    will-change: transform;
+}
+main .ve-gallery .ve-project-track .ve-card {
+    flex: 0 0 var(--gallery-card-width); min-width: 0;
+    box-sizing: border-box;
+}
+.ve-project-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    z-index: 1; width: 40px; height: 40px; border: 1px solid #ffffffb0;
+    border-radius: 3px; background: #fffffff0; color: #163646;
+    font: inherit; font-size: 30px; line-height: 1; cursor: pointer;
+    opacity: 0; pointer-events: none;
+}
+.ve-project-prev {left: 10px;}
+.ve-project-next {right: 10px;}
+.ve-project-carousel:focus-visible {outline: 2px solid #83d3d8; outline-offset: 4px;}
+.ve-project-carousel:focus-visible .ve-project-arrow,
+.ve-project-carousel:has(:focus-visible) .ve-project-arrow {
+    opacity: 1; pointer-events: auto;
+}
+@media (max-width: 1020px) {
+    .ve-project-carousel {--gallery-card-width: calc((100% - 2 * var(--gallery-gap)) / 3);}
+}
+@media (max-width: 650px) {
+    .ve-project-carousel {
+        --gallery-gap: 10px;
+        --gallery-card-width: calc((100% - var(--gallery-gap)) / 2);
+    }
+}
+@media (max-width: 350px) {
+    .ve-project-carousel {--gallery-card-width: 100%;}
+}
+@media (prefers-reduced-motion: reduce) {
+    .ve-project-arrow {opacity: 1; pointer-events: auto;}
+    .ve-project-track {will-change: auto;}
 }
