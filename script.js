@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · banner deslizante automático R04 · Ver más */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · banner deslizante automático R05 · Ver más */
 (() => {
   "use strict";
 
@@ -23,6 +23,17 @@
   ];
   const url = i => new URL("images/" + images[i][0], root).href;
   const caption = i => images[i][en ? 2 : 1];
+  // Selección independiente de la portada, en el orden de las fotos originales.
+  const processImages = [
+    ["comprobacion-polea-prototipo.webp", "Comprobación de polea en prototipo", "Pulley inspection on prototype"],
+    ["comprobacion-polea-metalica.webp", "Comprobación de polea metálica", "Metal pulley inspection"],
+    ["mecanismo-transmision.webp", "Detalle de mecanismo de transmisión", "Transmission mechanism detail"],
+    ["conjunto-cad.webp", "Modelo CAD de conjunto", "CAD assembly model"],
+    ["estructura-fabricada.webp", "Estructura mecánica fabricada", "Fabricated mechanical structure"],
+    ["detalle-cad.webp", "Detalle del modelo CAD", "CAD model detail"],
+    ["conjunto-montado.webp", "Conjunto mecánico montado", "Assembled mechanical system"],
+    ["plataforma-mecanica.webp", "Detalle de plataforma mecánica", "Mechanical platform detail"]
+  ];
 
   function init() {
     document.querySelectorAll("#year").forEach(el => {
@@ -218,7 +229,7 @@
       actions.append(projectButton);
     }
 
-    // Galería con las doce imágenes, insertada después de los servicios.
+    // Galería con las ocho imágenes nuevas, insertada después de los servicios.
     const section = document.createElement("section");
     section.id = id;
     section.className = "ve-gallery";
@@ -237,17 +248,14 @@
     `;
     services.after(section);
 
-    const order = [1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11];
     const grid = section.querySelector(".ve-grid");
-    const cards = order.map((i, n) => {
+    const cards = processImages.map(([file, es, english], n) => {
       const card = document.createElement("div");
       card.className = "ve-card";
       card.hidden = n >= 4;
       const img = document.createElement("img");
-      img.src = url(i);
-      img.alt = "";
-      img.setAttribute("role", "img");
-      img.setAttribute("aria-label", caption(i));
+      img.src = new URL("images/process/" + file, root).href;
+      img.alt = t(es, english);
       img.loading = "lazy";
       img.decoding = "async";
       card.append(img);
