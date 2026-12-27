@@ -180,7 +180,7 @@ main .ve-hero .actions {
 
 /* R04 — franja delgada, reproducción automática sin controles visibles */
 main > .ve-banner .ve-stage {
-    height: clamp(112px, 11vw, 175px);
+    height: clamp(140px, 14vw, 220px);
 }
 main > .ve-banner .ve-arrow,
 main > .ve-banner .ve-controls {
@@ -194,7 +194,7 @@ main > .ve-banner .ve-controls:focus-within {
     pointer-events: auto;
 }
 @media (max-width:620px) {
-    main > .ve-banner .ve-stage { height: clamp(88px, 25vw, 124px); }
+    main > .ve-banner .ve-stage { height: clamp(110px, 31vw, 155px); }
 }
 
 /* R06 — galería deslizante independiente, sin indicadores visibles. */
