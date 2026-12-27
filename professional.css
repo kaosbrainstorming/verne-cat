@@ -9,8 +9,11 @@ body{background:#fff;color:var(--ink)}
 .brand-subtitle{font-size:clamp(20px,1.8vw,25px)}
 header nav{margin-left:auto;font-size:13px;font-weight:650}
 .lang-switch{margin-left:22px;gap:4px;padding-left:18px;border-left:1px solid var(--line)}
-.lang-switch a{border:0;border-radius:2px;color:#57717e;padding:8px 9px}
-.lang-switch a[aria-current="page"]{background:#e5f1f3;color:var(--navy)}
+/* R08 — selector por banderas, con nombre accesible y estado activo. */
+.lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:36px;border:1px solid transparent;border-radius:3px;padding:7px}
+.lang-switch .lang-flag{display:block;width:24px;height:16px;border-radius:1px;box-shadow:0 0 0 1px #16364622}
+.lang-switch a[aria-current="page"]{background:#e5f1f3;border-color:#accdd2}
+.lang-switch a:hover{background:#f1f6f7;border-color:#84b5bb}
 .nav-cta{background:var(--navy);padding:14px 21px;border-radius:3px}
 .nav-cta:hover{background:var(--teal)}
 .hero{background:#fff;border-bottom:1px solid var(--line)}
