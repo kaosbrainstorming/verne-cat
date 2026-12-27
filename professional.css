@@ -267,25 +267,26 @@ main .ve-gallery .ve-project-track .ve-card {
   .header nav {gap:8px;}
 }
 
-/* R16 — LinkedIn junto a la marca, como enlace independiente. */
-.header-brand-group {display:inline-flex;align-items:center;gap:12px;flex-shrink:0;max-width:100%;}
-.header-linkedin {display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:#0a66c2;text-decoration:none;flex:none;}
-.header-linkedin svg {display:block;flex:none;}
-.header-linkedin:hover {color:#004182;}
-.header-linkedin:focus-visible {outline:2px solid #0a66c2;outline-offset:3px;border-radius:2px;}
+/* R17 — icono de LinkedIn proporcionado a ENGINEERING en cabecera y pie. */
+.header-brand-group,.footer-brand-group {display:inline-flex;align-items:center;gap:8px;flex-shrink:0;max-width:100%;}
+.header-linkedin,.footer-linkedin {display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:44px;color:#0a66c2;text-decoration:none;flex:none;}
+.header-linkedin svg,.footer-linkedin svg {display:block;flex:none;}
+.header-linkedin svg {width:22px;height:22px;}
+.footer-linkedin svg {width:20px;height:20px;}
+.header-linkedin:hover,.footer-linkedin:hover {color:#004182;}
+.header-linkedin:focus-visible,.footer-linkedin:focus-visible {outline:2px solid #0a66c2;outline-offset:3px;border-radius:2px;}
 @media (max-width:1020px) {
   .header .nav {flex-wrap:wrap;}
   .header nav {order:3;flex-basis:100%;justify-content:space-between;margin-left:0;padding-top:10px;border-top:1px solid #edf1f3;}
   .header .lang-switch {margin-left:auto;}
 }
 @media (max-width:620px) {
-  .header-brand-group {gap:6px;}
-  .header-linkedin {min-width:32px;min-height:40px;}
-  .header-linkedin svg {width:27px;height:27px;}
+  .header-brand-group,.footer-brand-group {gap:6px;}
+  .header-linkedin svg,.footer-linkedin svg {width:18px;height:18px;}
 }
 @media (max-width:400px) {
-  .header-brand-group {gap:3px;}
-  .header-linkedin {min-width:29px;min-height:36px;}
-  .header-linkedin svg {width:25px;height:25px;}
+  .header-brand-group,.footer-brand-group {gap:3px;}
+  .header-linkedin,.footer-linkedin {min-width:28px;min-height:40px;}
+  .header-linkedin svg {width:16px;height:16px;}
   .header .lang-switch {padding-left:0;border-left:0;}
 }
