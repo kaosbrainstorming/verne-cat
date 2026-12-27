@@ -58,7 +58,12 @@ main .ve-gallery .section-label{color:#83d3d8}
 main .ve-gallery .ve-copy{color:#c6d5dc}
 main .ve-gallery .ve-grid{gap:16px}
 main .ve-gallery .ve-card{border:1px solid #68808c;border-radius:3px;box-shadow:none;background:#e7eaed}
-main .ve-gallery .ve-card img{aspect-ratio:2.05;object-fit:contain;object-position:center}
+/* R07 — encuadre uniforme sin bandas laterales; conserva los originales. */
+main .ve-gallery .ve-card img{aspect-ratio:3/2;object-fit:cover;object-position:center}
+main .ve-gallery .ve-card img[src$="comprobacion-polea-prototipo.webp"]{object-position:center 65%}
+main .ve-gallery .ve-card img[src$="comprobacion-polea-metalica.webp"]{object-position:center 58%}
+main .ve-gallery .ve-card img[src$="estructura-fabricada.webp"]{object-position:center 68%}
+main .ve-gallery .ve-card img[src$="detalle-cad.webp"]{object-position:55% center}
 .approach{padding:84px 0}
 .approach-copy{max-width:880px;margin:0}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0;gap:18px;margin-top:32px}
