@@ -3,21 +3,37 @@
   <url>
     <loc>https://www.verne.cat/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/ca/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/"/>
   </url>
   <url>
     <loc>https://www.verne.cat/en/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/"/>
   </url>
   <url>
     <loc>https://www.verne.cat/contactos.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/contactos.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/contacte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/ca/contacte.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/contactos.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/contacte.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/contact.html"/>
   </url>
   <url>
     <loc>https://www.verne.cat/en/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/contactos.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/contacte.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/contact.html"/>
   </url>
 </urlset>
