@@ -1,38 +1,39 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · banner y galería deslizantes automáticos R06 */
+/* Verne Engineering — Carrusel y proyectos ES / CA / EN — revisión JPG · galería sin textos · banner y galería deslizantes automáticos R06 */
 (() => {
   "use strict";
 
   const root = new URL("./", document.currentScript.src);
   const en = document.documentElement.lang.toLowerCase().startsWith("en");
-  const t = (es, english) => en ? english : es;
-  const id = t("proyectos", "projects");
-  const home = new URL(en ? "en/" : "./", root);
+  const ca = document.documentElement.lang.toLowerCase().startsWith("ca");
+  const t = (es, english, catalan) => ca ? catalan : en ? english : es;
+  const id = t("proyectos", "projects", "projectes");
+  const home = new URL(ca ? "ca/" : en ? "en/" : "./", root);
   const images = [
-    ["preview.JPG", "Modelo CAD — vista de conjunto", "CAD model — assembly view"],
-    ["7.JPG", "Diseño mecánico — vista 7", "Mechanical design — view 7"],
-    ["preview4.JPG", "Modelo CAD — detalle 4", "CAD model — detail 4"],
-    ["10.JPG", "Diseño mecánico — vista 10", "Mechanical design — view 10"],
-    ["Vista_2.JPG", "Modelo CAD — vista 2", "CAD model — view 2"],
-    ["Vista_3.JPG", "Modelo CAD — vista 3", "CAD model — view 3"],
-    ["11.JPG", "Diseño mecánico — vista 11", "Mechanical design — view 11"],
-    ["Vista_10.JPG", "Modelo CAD — vista de detalle", "CAD model — detail view"],
-    ["preview5.JPG", "Modelo CAD — detalle 5", "CAD model — detail 5"],
-    ["Vista_8.JPG", "Modelo CAD — vista 8", "CAD model — view 8"],
-    ["Vista_6.JPG", "Modelo CAD — vista 6", "CAD model — view 6"],
-    ["preview6.JPG", "Modelo CAD — detalle 6", "CAD model — detail 6"]
+    ["preview.JPG", "Modelo CAD — vista de conjunto", "CAD model — assembly view", "Model CAD — vista de conjunt"],
+    ["7.JPG", "Diseño mecánico — vista 7", "Mechanical design — view 7", "Disseny mecànic — vista 7"],
+    ["preview4.JPG", "Modelo CAD — detalle 4", "CAD model — detail 4", "Model CAD — detall 4"],
+    ["10.JPG", "Diseño mecánico — vista 10", "Mechanical design — view 10", "Disseny mecànic — vista 10"],
+    ["Vista_2.JPG", "Modelo CAD — vista 2", "CAD model — view 2", "Model CAD — vista 2"],
+    ["Vista_3.JPG", "Modelo CAD — vista 3", "CAD model — view 3", "Model CAD — vista 3"],
+    ["11.JPG", "Diseño mecánico — vista 11", "Mechanical design — view 11", "Disseny mecànic — vista 11"],
+    ["Vista_10.JPG", "Modelo CAD — vista de detalle", "CAD model — detail view", "Model CAD — vista de detall"],
+    ["preview5.JPG", "Modelo CAD — detalle 5", "CAD model — detail 5", "Model CAD — detall 5"],
+    ["Vista_8.JPG", "Modelo CAD — vista 8", "CAD model — view 8", "Model CAD — vista 8"],
+    ["Vista_6.JPG", "Modelo CAD — vista 6", "CAD model — view 6", "Model CAD — vista 6"],
+    ["preview6.JPG", "Modelo CAD — detalle 6", "CAD model — detail 6", "Model CAD — detall 6"]
   ];
   const url = i => new URL("images/" + images[i][0], root).href;
-  const caption = i => images[i][en ? 2 : 1];
+  const caption = i => images[i][ca ? 3 : en ? 2 : 1];
   // Selección independiente de la portada, en el orden de las fotos originales.
   const processImages = [
-    ["comprobacion-polea-prototipo.webp", "Comprobación de polea en prototipo", "Pulley inspection on prototype"],
-    ["comprobacion-polea-metalica.webp", "Comprobación de polea metálica", "Metal pulley inspection"],
-    ["mecanismo-transmision.webp", "Detalle de mecanismo de transmisión", "Transmission mechanism detail"],
-    ["conjunto-cad.webp", "Modelo CAD de conjunto", "CAD assembly model"],
-    ["estructura-fabricada.webp", "Estructura mecánica fabricada", "Fabricated mechanical structure"],
-    ["detalle-cad.webp", "Detalle del modelo CAD", "CAD model detail"],
-    ["conjunto-montado.webp", "Conjunto mecánico montado", "Assembled mechanical system"],
-    ["plataforma-mecanica.webp", "Detalle de plataforma mecánica", "Mechanical platform detail"]
+    ["comprobacion-polea-prototipo.webp", "Comprobación de polea en prototipo", "Pulley inspection on prototype", "Comprovació de politja en prototip"],
+    ["comprobacion-polea-metalica.webp", "Comprobación de polea metálica", "Metal pulley inspection", "Comprovació de politja metàl·lica"],
+    ["mecanismo-transmision.webp", "Detalle de mecanismo de transmisión", "Transmission mechanism detail", "Detall del mecanisme de transmissió"],
+    ["conjunto-cad.webp", "Modelo CAD de conjunto", "CAD assembly model", "Model CAD de conjunt"],
+    ["estructura-fabricada.webp", "Estructura mecánica fabricada", "Fabricated mechanical structure", "Estructura mecànica fabricada"],
+    ["detalle-cad.webp", "Detalle del modelo CAD", "CAD model detail", "Detall del model CAD"],
+    ["conjunto-montado.webp", "Conjunto mecánico montado", "Assembled mechanical system", "Conjunt mecànic muntat"],
+    ["plataforma-mecanica.webp", "Detalle de plataforma mecánica", "Mechanical platform detail", "Detall de la plataforma mecànica"]
   ];
 
   function init() {
@@ -49,7 +50,7 @@
       const link = document.createElement("a");
       link.className = "ve-project-link";
       link.href = isHome ? "#" + id : home.href + "#" + id;
-      link.textContent = t("Proyectos", "Projects");
+      link.textContent = t("Proyectos", "Projects", "Projectes");
       const second = nav.querySelectorAll("a")[1];
       nav.insertBefore(link, second || null);
     }
@@ -95,12 +96,12 @@
     const carousel = document.createElement("div");
     carousel.className = "ve-carousel";
     carousel.setAttribute("role", "region");
-    carousel.setAttribute("aria-label", t("Proyectos destacados", "Featured projects"));
+    carousel.setAttribute("aria-label", t("Proyectos destacados", "Featured projects", "Projectes destacats"));
     carousel.innerHTML = `
       <div class="ve-stage">
         <div class="ve-track"></div>
-        <button type="button" class="ve-arrow ve-prev" aria-label="${t("Imagen anterior","Previous image")}">‹</button>
-        <button type="button" class="ve-arrow ve-next" aria-label="${t("Imagen siguiente","Next image")}">›</button>
+        <button type="button" class="ve-arrow ve-prev" aria-label="${t("Imagen anterior", "Previous image", "Imatge anterior")}">‹</button>
+        <button type="button" class="ve-arrow ve-next" aria-label="${t("Imagen siguiente", "Next image", "Imatge següent")}">›</button>
       </div>
       <div class="ve-controls"></div>
     `;
@@ -223,7 +224,7 @@
       const projectButton = actions.querySelector(".secondary") || document.createElement("a");
       projectButton.className = "btn secondary";
       projectButton.href = "#" + id;
-      projectButton.textContent = t("Ver proyectos", "View projects");
+      projectButton.textContent = t("Ver proyectos", "View projects", "Veure projectes");
       actions.append(projectButton);
     }
 
@@ -235,17 +236,17 @@
       <div class="wrap">
         <div class="ve-heading">
           <div>
-            <p class="section-label">${t("PROYECTOS", "PROJECTS")}</p>
-            <h2>${t("Del concepto a la solución", "From concept to solution")}</h2>
-            <p class="ve-copy">${t("Diseño mecánico, modelado CAD y desarrollo de soluciones técnicas.", "Mechanical design, CAD modelling and technical solution development.")}</p>
+            <p class="section-label">${t("PROYECTOS", "PROJECTS", "PROJECTES")}</p>
+            <h2>${t("Del concepto a la solución", "From concept to solution", "Del concepte a la solució")}</h2>
+            <p class="ve-copy">${t("Diseño mecánico, modelado CAD y desarrollo de soluciones técnicas.", "Mechanical design, CAD modelling and technical solution development.", "Disseny mecànic, modelatge CAD i desenvolupament de solucions tècniques.")}</p>
           </div>
         </div>
-        <div class="ve-project-carousel" role="region" aria-label="${t("Galería de proyectos", "Project gallery")}" tabindex="0">
+        <div class="ve-project-carousel" role="region" aria-label="${t("Galería de proyectos", "Project gallery", "Galeria de projectes")}" tabindex="0">
           <div class="ve-project-viewport">
             <div class="ve-project-track" id="ve-project-grid"></div>
           </div>
-          <button type="button" class="ve-project-arrow ve-project-prev" aria-label="${t("Imagen anterior", "Previous image")}">‹</button>
-          <button type="button" class="ve-project-arrow ve-project-next" aria-label="${t("Imagen siguiente", "Next image")}">›</button>
+          <button type="button" class="ve-project-arrow ve-project-prev" aria-label="${t("Imagen anterior", "Previous image", "Imatge anterior")}">‹</button>
+          <button type="button" class="ve-project-arrow ve-project-next" aria-label="${t("Imagen siguiente", "Next image", "Imatge següent")}">›</button>
         </div>
       </div>
     `;
@@ -270,14 +271,14 @@
     const indexes = Array.from({length: galleryCount + cloneCount * 2},
       (_, n) => (n - cloneCount + galleryCount) % galleryCount);
     const galleryCards = indexes.map((i, n) => {
-      const [file, es, english] = processImages[i];
+      const [file, es, english, catalan] = processImages[i];
       const clone = n < cloneCount || n >= galleryCount + cloneCount;
       const card = document.createElement("div");
       card.className = "ve-card";
       if (clone) card.setAttribute("aria-hidden", "true");
       const img = document.createElement("img");
       img.src = new URL("images/process/" + file, root).href;
-      img.alt = clone ? "" : t(es, english);
+      img.alt = clone ? "" : t(es, english, catalan);
       img.loading = "eager";
       img.decoding = "async";
       card.append(img);
