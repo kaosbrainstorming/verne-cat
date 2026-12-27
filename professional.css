@@ -180,7 +180,7 @@ main .ve-hero .actions {
 
 /* R04 — franja delgada, reproducción automática sin controles visibles */
 main > .ve-banner .ve-stage {
-    height: clamp(168px, 17vw, 265px);
+    height: clamp(198px, 20vw, 310px);
 }
 main > .ve-banner .ve-arrow,
 main > .ve-banner .ve-controls {
@@ -194,7 +194,7 @@ main > .ve-banner .ve-controls:focus-within {
     pointer-events: auto;
 }
 @media (max-width:620px) {
-    main > .ve-banner .ve-stage { height: clamp(132px, 37vw, 186px); }
+    main > .ve-banner .ve-stage { height: clamp(155px, 44vw, 220px); }
 }
 
 /* R06 — galería deslizante independiente, sin indicadores visibles. */
@@ -267,9 +267,25 @@ main .ve-gallery .ve-project-track .ve-card {
   .header nav {gap:8px;}
 }
 
-/* R12 — enlace al perfil de LinkedIn en el pie de página. */
-.footer-details {display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
-.footer-linkedin {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#0a66c2;text-decoration:none;}
-.footer-linkedin svg {flex:none;}
-.footer-linkedin:hover {color:#004182;}
-.footer-linkedin:focus-visible {outline:2px solid #0a66c2;outline-offset:3px;border-radius:2px;}
+/* R16 — LinkedIn junto a la marca, como enlace independiente. */
+.header-brand-group {display:inline-flex;align-items:center;gap:12px;flex-shrink:0;max-width:100%;}
+.header-linkedin {display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:#0a66c2;text-decoration:none;flex:none;}
+.header-linkedin svg {display:block;flex:none;}
+.header-linkedin:hover {color:#004182;}
+.header-linkedin:focus-visible {outline:2px solid #0a66c2;outline-offset:3px;border-radius:2px;}
+@media (max-width:1020px) {
+  .header .nav {flex-wrap:wrap;}
+  .header nav {order:3;flex-basis:100%;justify-content:space-between;margin-left:0;padding-top:10px;border-top:1px solid #edf1f3;}
+  .header .lang-switch {margin-left:auto;}
+}
+@media (max-width:620px) {
+  .header-brand-group {gap:6px;}
+  .header-linkedin {min-width:32px;min-height:40px;}
+  .header-linkedin svg {width:27px;height:27px;}
+}
+@media (max-width:400px) {
+  .header-brand-group {gap:3px;}
+  .header-linkedin {min-width:29px;min-height:36px;}
+  .header-linkedin svg {width:25px;height:25px;}
+  .header .lang-switch {padding-left:0;border-left:0;}
+}
