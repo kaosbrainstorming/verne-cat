@@ -1,0 +1,192 @@
+/* Verne Engineering — propuesta visual privada */
+:root{--navy:#123449;--navy2:#19495e;--teal:#007f8c;--ink:#203b4b;--muted:#516875;--line:#dbe4e8;--light:#f3f6f7}
+body{background:#fff;color:var(--ink)}
+.wrap{width:min(1280px,calc(100% - 104px))}
+.header{border-bottom:1px solid #dfe7ea;box-shadow:none;background:white}
+.nav{min-height:84px;gap:26px}
+.brand{gap:12px}
+.brand-logo{width:125px}
+.brand-subtitle{font-size:clamp(20px,1.8vw,25px)}
+header nav{margin-left:auto;font-size:13px;font-weight:650}
+.lang-switch{margin-left:22px;gap:4px;padding-left:18px;border-left:1px solid var(--line)}
+.lang-switch a{border:0;border-radius:2px;color:#57717e;padding:8px 9px}
+.lang-switch a[aria-current="page"]{background:#e5f1f3;color:var(--navy)}
+.nav-cta{background:var(--navy);padding:14px 21px;border-radius:3px}
+.nav-cta:hover{background:var(--teal)}
+.hero{background:#fff;border-bottom:1px solid var(--line)}
+.hero::before{opacity:.022;width:1050px;height:930px;right:-21%;top:48%}
+main .hero-grid.ve-hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:clamp(32px,5vw,82px)!important;padding:clamp(70px,6.6vw,104px) 0!important;align-items:center}
+.ve-hero .hero-copy{padding:0!important;margin:0}
+.eyebrow,.section-label{font-size:11px;letter-spacing:.13em}
+.eyebrow{color:var(--teal);margin:0 0 24px;gap:10px}
+.dot{width:18px;height:2px;border-radius:0}
+.ve-hero h1{font-size:clamp(40px,4.35vw,64px)!important;line-height:1.04!important;letter-spacing:-.05em!important;margin:0 0 24px;max-width:680px;color:var(--navy)}
+.lead{font-size:17px;line-height:1.7;max-width:560px;color:#516875;margin:0 0 6px}
+.actions{margin-top:24px;gap:12px}
+.btn{padding:16px 21px;border-radius:3px;letter-spacing:.01em;gap:24px;font-size:13px;min-height:50px}
+.primary{background:var(--teal);border:1px solid var(--teal)}
+.secondary{background:transparent;border:1px solid #bacbd1;color:var(--navy)}
+.ve-hero .ve-carousel{background:#f1f4f5;padding:12px 12px 5px;border:1px solid #d5e0e5;border-radius:5px;box-shadow:0 18px 38px #12344910}
+.ve-carousel .ve-stage{aspect-ratio:2.08;border-radius:2px;background:#e8ebee}
+.ve-carousel .ve-track .ve-slide{object-fit:contain;object-position:center;background:#e8eaed}
+.ve-carousel .ve-arrow{width:40px;height:40px;border-radius:2px;border:1px solid #c6d3da;box-shadow:none;color:var(--navy);background:#fffffff2;font-size:26px}
+.ve-carousel .ve-prev{left:10px}.ve-carousel .ve-next{right:10px}
+.ve-carousel .ve-controls{justify-content:center;gap:7px;padding:4px 0 0}
+.ve-carousel .ve-dot{width:28px;height:25px}
+.ve-carousel .ve-dot::after{width:21px;height:3px;border-radius:0;background:#b8c8cf}
+.ve-carousel .ve-dot[aria-current="true"]::after{background:var(--teal);outline:0;box-shadow:none}
+.intro{grid-template-columns:1fr 2.4fr;gap:32px;padding:65px 0 68px;align-items:start}
+.intro h2,.section-top h2,.approach h2,.contact-banner h2{font-size:clamp(32px,3.2vw,47px);letter-spacing:-.045em;line-height:1.12}
+.intro h2{margin-bottom:20px}
+.intro h2 span,.approach h2 span{color:#486977}
+.intro p:not(.section-label){font-size:16px;line-height:1.75;color:var(--muted);max-width:840px;margin-bottom:8px}
+.section-label{color:var(--teal)}
+.services{background:#f3f6f7;padding:76px 0 85px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-top{margin-bottom:30px}
+.section-top h2{margin-top:12px}
+.section-top>p{max-width:335px;font-size:15px;line-height:1.65}
+.service-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#d9e3e7;border:1px solid #d9e3e7}
+.service{background:white;border:0;min-height:235px;padding:24px 23px 26px;box-shadow:none;transition:background .2s}
+.service:hover{transform:none;box-shadow:none;background:#f9fcfc}
+.service-no{top:22px;right:20px;font-variant-numeric:tabular-nums;color:#71929e}
+.service-icon{height:45px}
+.service h3{margin:12px 0 10px;font-size:19px;line-height:1.17;color:var(--navy);letter-spacing:-.03em}
+.service p{font-size:14px;line-height:1.58;color:var(--muted)}
+main .ve-gallery{background:#163646;color:#fff;padding:80px 0 90px}
+main .ve-gallery h2{color:#fff;font-size:clamp(32px,3.2vw,47px)}
+main .ve-gallery .section-label{color:#83d3d8}
+main .ve-gallery .ve-copy{color:#c6d5dc}
+main .ve-gallery .ve-show-all{color:#fff;border:1px solid #6f8796;border-radius:3px;padding:12px 20px}
+main .ve-gallery .ve-show-all:hover{background:#254959}
+main .ve-gallery .ve-grid{gap:16px}
+main .ve-gallery .ve-card{border:1px solid #68808c;border-radius:3px;box-shadow:none;background:#e7eaed}
+main .ve-gallery .ve-card img{aspect-ratio:2.05;object-fit:contain;object-position:center}
+.approach{padding:84px 0}
+.approach-copy{max-width:880px;margin:0}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0;gap:18px;margin-top:32px}
+.principles div{border-top:1px solid #bdcdd3;border-bottom:0;padding:16px 0;gap:11px}
+.contact-banner{background:#e9f2f3;color:var(--navy);padding:65px 0;border-top:1px solid #d8e6e9}
+.contact-banner .section-label{color:var(--teal)}
+.contact-banner p:last-child{color:#516875}
+.contact-banner .light{background:var(--navy);color:white}
+.contact-banner .light:hover{background:var(--teal)}
+footer{background:#fff;border-top:1px solid #dce5e9;color:#526c7a}
+.footer-inner{min-height:115px}
+.contact-page{background:#f3f6f7}
+.contact-panel{border:1px solid #dce5e9;border-radius:3px}
+@media(max-width:1100px){.wrap{width:min(100% - 64px,1280px)}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){main .hero-grid.ve-hero{grid-template-columns:1fr!important;gap:28px!important;padding:52px 0!important}.ve-hero h1{font-size:clamp(39px,6.5vw,58px)!important}.nav{gap:14px}.brand-logo{width:102px}.brand-subtitle{font-size:20px}.lang-switch{padding-left:0;border-left:0;margin-left:0}.intro{grid-template-columns:1fr;gap:8px;padding:50px 0}.principles{gap:12px}}
+@media(max-width:620px){.wrap{width:calc(100% - 34px)}.header .nav{min-height:70px;gap:10px}.header .brand-logo{width:86px}.header .brand-subtitle{font-size:16px}.header nav{order:3;gap:12px;padding-top:10px;border-top:1px solid #edf1f3}.lang-switch{margin-left:auto}main .hero-grid.ve-hero{padding:38px 0 42px!important;gap:28px!important}.ve-hero h1{font-size:clamp(36px,9vw,45px)!important;margin:0 0 20px}.eyebrow{margin-bottom:18px}.lead{font-size:16px}.actions{gap:8px;margin-top:20px}.btn{padding:14px 16px;gap:8px}.ve-hero .ve-carousel{padding:7px 7px 3px}.ve-carousel .ve-arrow{width:31px;height:31px;font-size:22px}.services{padding:54px 0}.service-grid{grid-template-columns:1fr}.service{min-height:0;padding:23px}.section-top>p{max-width:100%}.intro{padding:48px 0}.intro p:not(.section-label){font-size:15px}main .ve-gallery{padding:55px 0}main .ve-gallery .ve-grid{gap:10px}.approach{padding:55px 0}.principles{grid-template-columns:1fr}.contact-banner{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.service{transition:none}}
+
+/* R02 — banner panorámico inmediatamente bajo la cabecera */
+main > .ve-carousel.ve-banner {
+    width: 100%; max-width: none; margin: 0; padding: 0;
+    border: 0; border-radius: 0; background: #e8ebee;
+    box-shadow: none; position: relative; overflow: hidden;
+}
+main > .ve-banner .ve-stage {
+    width: 100%; height: clamp(280px, 30vw, 460px);
+    aspect-ratio: auto; border-radius: 0; background: #e8ebee;
+}
+main > .ve-banner .ve-track .ve-slide {
+    object-fit: cover; object-position: center center;
+    background: #e8ebee;
+}
+main > .ve-banner .ve-arrow {
+    width: 44px; height: 44px; border-radius: 3px;
+    background: #fffffff0; color: var(--navy);
+    border: 1px solid #ffffffc0; box-shadow: 0 2px 14px #12344922;
+    font-size: 30px;
+}
+main > .ve-banner .ve-prev { left: clamp(16px, 4vw, 58px); }
+main > .ve-banner .ve-next { right: clamp(16px, 4vw, 58px); }
+main > .ve-banner .ve-controls {
+    position: absolute; z-index: 3; left: 50%; bottom: 17px;
+    transform: translateX(-50%); padding: 2px 13px;
+    background: #183240a8; border-radius: 3px; gap: 5px;
+}
+main > .ve-banner .ve-dot { width: 27px; height: 26px; }
+main > .ve-banner .ve-dot::after { width: 20px; height: 3px; border-radius: 0; background: #ffffff70; }
+main > .ve-banner .ve-dot[aria-current="true"]::after { background: white; outline: 0; box-shadow: none; }
+main .hero-grid.ve-hero {
+    display: block !important;
+    padding: clamp(42px, 4.5vw, 68px) 0 !important;
+}
+main .ve-hero .hero-copy {
+    align-items: center; text-align: center;
+    margin: 0 auto; max-width: 1000px !important;
+}
+main .ve-hero h1 {
+    max-width: 1120px;
+    font-size: clamp(38px, 4.1vw, 59px) !important;
+    line-height: 1.12 !important; margin: 0 0 20px;
+}
+main .ve-hero .eyebrow { justify-content: center; margin-bottom: 20px; }
+main .ve-hero .lead { max-width: 860px; line-height: 1.7; margin: 0; }
+main .ve-hero .actions { justify-content: center; margin-top: 24px; }
+.hero::before { opacity: .018; }
+@media (max-width: 620px) {
+    main > .ve-banner .ve-stage { height: clamp(192px, 55vw, 265px); }
+    main > .ve-banner .ve-arrow { width: 34px; height: 34px; font-size: 23px; }
+    main > .ve-banner .ve-prev { left: 12px; }
+    main > .ve-banner .ve-next { right: 12px; }
+    main > .ve-banner .ve-controls { bottom: 10px; }
+    main .hero-grid.ve-hero { padding: 38px 0 42px !important; }
+    main .ve-hero h1 { font-size: clamp(32px, 8.5vw, 43px) !important; }
+    main .ve-hero .lead { font-size: 16px; }
+}
+
+/* R03 — franja más baja y presentación alineada a la izquierda */
+main > .ve-banner .ve-stage {
+    height: clamp(185px, 18vw, 290px);
+}
+main > .ve-banner .ve-controls {
+    bottom: 10px;
+}
+main .hero-grid.ve-hero {
+    padding: clamp(37px,4vw,62px) 0 !important;
+}
+main .ve-hero .hero-copy {
+    align-items: flex-start; text-align: left;
+    margin: 0; max-width: 760px !important;
+}
+main .ve-hero h1 {
+    max-width: 730px; font-size: clamp(38px, 4.2vw, 64px) !important;
+    line-height: 1.12 !important; margin: 0 0 22px;
+}
+main .ve-hero .eyebrow {
+    justify-content: flex-start;
+}
+main .ve-hero .lead {
+    max-width: 650px;
+}
+main .ve-hero .actions {
+    justify-content: flex-start;
+}
+.hero::before { opacity: .04; }
+@media (max-width:620px) {
+    main > .ve-banner .ve-stage { height: clamp(125px, 39vw, 172px); }
+    main > .ve-banner .ve-controls { bottom: 6px; }
+    main .hero-grid.ve-hero { padding: 32px 0 39px !important; }
+    main .ve-hero h1 { font-size: clamp(32px, 8.5vw, 43px) !important; }
+}
+
+/* R04 — franja delgada, reproducción automática sin controles visibles */
+main > .ve-banner .ve-stage {
+    height: clamp(112px, 11vw, 175px);
+}
+main > .ve-banner .ve-arrow,
+main > .ve-banner .ve-controls {
+    opacity: 0;
+    pointer-events: none;
+}
+/* Se conservan los controles de teclado, sólo aparecen al recibir foco. */
+main > .ve-banner .ve-arrow:focus-visible,
+main > .ve-banner .ve-controls:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+}
+@media (max-width:620px) {
+    main > .ve-banner .ve-stage { height: clamp(88px, 25vw, 124px); }
+}

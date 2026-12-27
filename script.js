@@ -1,4 +1,4 @@
-/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · carrusel deslizante automático R02 · Ver más */
+/* Verne Engineering — Carrusel y proyectos ES / EN — revisión JPG · galería sin textos · banner deslizante automático R04 · Ver más */
 (() => {
   "use strict";
 
@@ -96,7 +96,8 @@
       <div class="ve-controls"></div>
     `;
     hero.classList.add("ve-hero");
-    hero.append(carousel);
+    carousel.classList.add("ve-banner");
+    hero.closest(".hero").before(carousel);
 
     const track = carousel.querySelector(".ve-track");
     const controls = carousel.querySelector(".ve-controls");
