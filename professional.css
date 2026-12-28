@@ -290,3 +290,11 @@ main .ve-gallery .ve-project-track .ve-card {
   .header-linkedin svg {width:16px;height:16px;}
   .header .lang-switch {padding-left:0;border-left:0;}
 }
+
+/* R19 — símbolo de Verne sin texto como marca de agua en cada servicio. */
+.service-grid .service {isolation:isolate;overflow:hidden;}
+.service-grid .service::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:url("verne-simbolo-transparente.png") center center / min(78%, 235px) auto no-repeat;
+    opacity:.09;
+}
