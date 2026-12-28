@@ -291,15 +291,24 @@ main .ve-gallery .ve-project-track .ve-card {
   .header .lang-switch {padding-left:0;border-left:0;}
 }
 
-/* R20 — símbolo ampliado; franja gráfica independiente del texto. */
+/* R21 — símbolo amplio, centrado verticalmente y desplazado a la derecha. */
 .service-grid .service {
-    isolation:isolate;overflow:hidden;padding-bottom:112px;
+    isolation:isolate;overflow:hidden;--service-paper:#fff;
 }
+.service-grid .service:hover {--service-paper:#f9fcfc;}
 .service-grid .service::before {
-    content:"";position:absolute;inset:auto 0 0;height:100px;
-    z-index:-1;pointer-events:none;
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:url("verne-simbolo-transparente.png") no-repeat;
     background-size:min(106%, 310px) auto;
-    background-position:right -38px center;
+    background-position:right -140px center;
     opacity:.09;
+}
+/* Se protege únicamente el área de las líneas de texto, sin modificar su tamaño. */
+.service-copy-text {
+    background:var(--service-paper);box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+    box-shadow:2px 0 var(--service-paper),-2px 0 var(--service-paper);
+}
+@media (max-width:620px) {
+    .service-grid .service::before {background-position:right -125px center;}
 }
