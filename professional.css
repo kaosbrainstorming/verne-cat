@@ -300,7 +300,7 @@ main .ve-gallery .ve-project-track .ve-card {
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:url("verne-simbolo-transparente.png") no-repeat;
     background-size:min(106%, 310px) auto;
-    background-position:right -140px center;
+    background-position:right -140px top calc(50% - 28px);
     opacity:.09;
 }
 /* Se protege únicamente el área de las líneas de texto, sin modificar su tamaño. */
@@ -310,5 +310,8 @@ main .ve-gallery .ve-project-track .ve-card {
     box-shadow:2px 0 var(--service-paper),-2px 0 var(--service-paper);
 }
 @media (max-width:620px) {
-    .service-grid .service::before {background-position:right -125px center;}
+    .service-grid .service::before {background-position:right -125px top calc(50% - 20px);}
 }
+
+/* R22 — proteger también el número de la tarjeta al elevar la marca. */
+.service-grid .service-no {background:var(--service-paper);box-shadow:2px 0 var(--service-paper),-2px 0 var(--service-paper);}
