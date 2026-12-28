@@ -291,10 +291,15 @@ main .ve-gallery .ve-project-track .ve-card {
   .header .lang-switch {padding-left:0;border-left:0;}
 }
 
-/* R19 — símbolo de Verne sin texto como marca de agua en cada servicio. */
-.service-grid .service {isolation:isolate;overflow:hidden;}
+/* R20 — símbolo ampliado; franja gráfica independiente del texto. */
+.service-grid .service {
+    isolation:isolate;overflow:hidden;padding-bottom:112px;
+}
 .service-grid .service::before {
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:url("verne-simbolo-transparente.png") center center / min(78%, 235px) auto no-repeat;
+    content:"";position:absolute;inset:auto 0 0;height:100px;
+    z-index:-1;pointer-events:none;
+    background:url("verne-simbolo-transparente.png") no-repeat;
+    background-size:min(106%, 310px) auto;
+    background-position:right -38px center;
     opacity:.09;
 }
