@@ -94,7 +94,7 @@
     document.head.append(style);
 
     // Portada: seis imágenes representativas, con rotación cada 6 segundos.
-    const featured = [0, 1, 3, 4, 12, 13];
+    const featured = [0, 4, 1, 3, 12, 13];
     const carousel = document.createElement("div");
     carousel.className = "ve-carousel";
     carousel.setAttribute("role", "region");
