@@ -128,18 +128,26 @@
     // Copias de los extremos para un bucle continuo en ambas direcciones.
     const slideIndices = [featured[count - 1], ...featured, featured[0]];
     const poster = new URL("images/inspeccion-superficial.jpg", root).href;
+    const mobileMotionURL = new URL("images/inspeccion-movil.webp", root).href;
+    // En móvil, la misma secuencia se anima como imagen sin restricciones de autoplay.
+    const useMobileMotion = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
     const slides = slideIndices.map((i, n) => {
       const isVideo = images[i][0].endsWith(".mp4");
       const isClone = n === 0 || n === count + 1;
-      const slide = document.createElement(isVideo && !isClone ? "video" : "img");
-      slide.className = "ve-slide" + (isVideo ? " ve-video" : "");
-      if (isVideo && !isClone) {
-        slide.src = url(i);
-        slide.poster = poster;
+      const isMotionImage = isVideo && !isClone && useMobileMotion;
+      const slide = document.createElement(isVideo && !isClone && !isMotionImage ? "video" : "img");
+      slide.className = "ve-slide" + (isVideo ? " ve-video" : "") + (isMotionImage ? " ve-mobile-motion" : "");
+      if (isVideo && !isClone && !isMotionImage) {
         slide.muted = true;
         slide.defaultMuted = true;
         slide.playsInline = true;
+        slide.setAttribute("muted", "");
+        slide.setAttribute("playsinline", "");
+        slide.setAttribute("webkit-playsinline", "");
+        if (n === 1) slide.autoplay = true;
         slide.preload = "auto";
+        slide.poster = poster;
+        slide.src = url(i);
       } else {
         slide.src = isVideo ? poster : url(i);
         slide.alt = "";
@@ -154,6 +162,8 @@
       return slide;
     });
     const video = slides.find(slide => slide.tagName === "VIDEO");
+    const mobileMotion = slides.find(slide => slide.classList.contains("ve-mobile-motion"));
+    let motionStartedAt = 0;
 
     const dots = featured.map((i, n) => {
       const dot = document.createElement("button");
@@ -219,18 +229,36 @@
       clearTimeout(timer);
       if (moving) return;
       const activeVideo = video && slides[active + 1] === video;
+      const activeMotion = mobileMotion && slides[active + 1] === mobileMotion;
       if (video && !activeVideo) {
+        video.autoplay = false;
         video.pause();
         if (video.currentTime > 0) video.currentTime = 0;
       }
+      if (mobileMotion && !activeMotion) {
+        if (mobileMotion.src !== poster) mobileMotion.src = poster;
+        motionStartedAt = 0;
+      }
       if (document.hidden) {
         if (video) video.pause();
+        return;
+      }
+      if (activeMotion) {
+        if (mobileMotion.src !== mobileMotionURL) {
+          motionStartedAt = 0;
+          mobileMotion.src = mobileMotionURL;
+        }
+        if (canAdvance()) {
+          const remaining = motionStartedAt ? Math.max(100, 10000 - (Date.now() - motionStartedAt)) : 20000;
+          timer = setTimeout(() => show(active + 1, 1), remaining);
+        }
         return;
       }
       if (activeVideo) {
         if (video.ended) {
           if (canAdvance()) timer = setTimeout(() => show(active + 1, 1), 250);
         } else {
+          video.autoplay = true;
           video.play().catch(() => {});
           // Respaldo si el navegador no puede reproducir el archivo.
           if (canAdvance()) timer = setTimeout(() => show(active + 1, 1), 15000);
@@ -240,6 +268,20 @@
       }
     }
 
+    if (mobileMotion) {
+      mobileMotion.addEventListener("load", () => {
+        if (!moving && slides[active + 1] === mobileMotion && mobileMotion.src === mobileMotionURL) {
+          motionStartedAt = Date.now();
+          restart();
+        }
+      });
+      mobileMotion.addEventListener("error", () => {
+        if (!moving && slides[active + 1] === mobileMotion && mobileMotion.src === mobileMotionURL) {
+          clearTimeout(timer);
+          timer = setTimeout(() => show(active + 1, 1), delay);
+        }
+      });
+    }
     if (video) video.addEventListener("ended", () => {
       if (!moving && slides[active + 1] === video && canAdvance()) {
         clearTimeout(timer);
