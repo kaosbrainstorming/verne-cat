@@ -318,5 +318,6 @@ main .ve-gallery .ve-project-track .ve-card {
 
 /* R29 — vídeo de inspección: mostrar el fotograma completo sin distorsión. */
 main > .ve-banner .ve-track .ve-video {
-    object-fit: contain; object-position: center center; background: #303438;
+    object-fit: contain; object-position: center center;
+    background: #303438 url('images/inspeccion-fondo.jpg') center / cover no-repeat;
 }
