@@ -128,7 +128,7 @@
     // Copias de los extremos para un bucle continuo en ambas direcciones.
     const slideIndices = [featured[count - 1], ...featured, featured[0]];
     const poster = new URL("images/inspeccion-superficial.jpg", root).href;
-    const mobileMotionURL = new URL("images/inspeccion-movil.webp", root).href;
+    const mobileMotionURL = new URL("images/inspeccion-movil-r33.webp", root).href;
     // En móvil, la misma secuencia se anima como imagen sin restricciones de autoplay.
     const useMobileMotion = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
     const slides = slideIndices.map((i, n) => {
