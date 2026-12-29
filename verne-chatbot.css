@@ -1,0 +1,38 @@
+/* Verne Engineering — R35. El widget no modifica la maquetación de la página. */
+.vc-root{--vc-navy:#14283d;--vc-teal:#087f89;--vc-soft:#edf5f6;--vc-ink:#223c4c;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:12px;z-index:1100;isolation:isolate;font-family:inherit;color:var(--vc-ink)}
+.vc-root *{box-sizing:border-box}
+.vc-root button,.vc-root input{font-family:inherit}
+.vc-root button{cursor:pointer}
+.vc-root button:focus-visible,.vc-root a:focus-visible,.vc-root input:focus-visible,.vc-root .vc-log:focus-visible{outline:2px solid #087f89;outline-offset:3px}
+.vc-root [hidden]{display:none!important}
+.vc-toggle{display:grid;place-items:center;width:58px;height:58px;padding:0;border:1px solid #ffffff50;border-radius:50%;background:var(--vc-teal);color:white;box-shadow:0 6px 24px #14283d38;transition:background .15s,transform .15s}
+.vc-toggle:hover{background:#086a73;transform:translateY(-2px)}
+.vc-toggle svg{width:31px;height:31px}
+.vc-panel{width:380px;max-width:min(380px,calc(100vw - 36px));height:min(594px,calc(100dvh - 106px));height:min(594px,calc(100svh - 106px));display:flex;flex-direction:column;min-height:0;border:1px solid #c9dce1;border-radius:16px;background:white;overflow:hidden;box-shadow:0 12px 46px #14283d35}
+.vc-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--vc-navy);color:white}
+.vc-brand{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#fff;overflow:hidden}
+.vc-brand img{width:32px;height:32px;object-fit:contain;display:block}
+.vc-heading{min-width:0;flex:1}
+.vc-panel .vc-title{font-size:17px;font-weight:650;line-height:1.2;color:white;letter-spacing:0;margin:0}
+.vc-panel .vc-subtitle{font-size:11px;line-height:1.3;color:#b9d1da;margin:4px 0 0}
+.vc-close{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;color:white;background:#ffffff19;border:0;font-size:26px;line-height:1;padding:0}
+.vc-close:hover{background:#ffffff33}
+.vc-log{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;overflow:auto;overscroll-behavior:contain;padding:13px;background:#f8fafb;scrollbar-width:thin}
+.vc-message{max-width:92%;width:fit-content;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;flex-shrink:0}
+.vc-panel .vc-message p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
+.vc-bot{align-self:flex-start;border:1px solid #dfe9ed;background:white;color:var(--vc-ink);border-bottom-left-radius:3px}
+.vc-user{align-self:flex-end;background:var(--vc-teal);color:white;border-bottom-right-radius:3px}
+.vc-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.vc-action{display:inline-block;font-size:12px;font-weight:650;color:#08737c;background:#eef7f7;border:1px solid #c8e3e3;border-radius:6px;padding:5px 8px;text-decoration:none}
+.vc-action:hover{text-decoration:underline}
+.vc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px 7px;max-height:106px;overflow:auto;overscroll-behavior:contain;background:white;scrollbar-width:thin}
+.vc-chip{border:1px solid #cadfe2;color:#17606a;background:#f1f8f8;border-radius:20px;padding:6px 10px;font-size:12px;line-height:1.25;text-align:left}
+.vc-chip:hover{background:#dceeee;border-color:#96c9ce}
+.vc-form{display:flex;gap:7px;align-items:center;padding:8px 12px;border-top:1px solid #edf2f4}
+.vc-input{width:100%;min-width:0;flex:1;padding:10px 11px;background:white;color:var(--vc-ink);border:1px solid #cbd9df;border-radius:8px;line-height:1.3;font-size:16px}
+.vc-send{flex:0 0 auto;padding:10px 12px;border:0;border-radius:8px;background:var(--vc-teal);color:white;font-size:13px;font-weight:650}
+.vc-send:hover{background:#086a73}
+.vc-panel .vc-privacy{margin:0;padding:0 12px 10px;font-size:10px;line-height:1.35;color:#536c78;background:white}
+@media (max-width:520px){.vc-root{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));gap:8px}.vc-toggle{width:52px;height:52px}.vc-panel{width:min(380px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:min(594px,calc(100dvh - 88px))}.vc-head{padding:9px 12px}.vc-message{font-size:13px}.vc-chips{max-height:90px}}
+@media (max-height:430px){.vc-panel{height:calc(100dvh - 24px)}.vc-panel:not([hidden])+.vc-toggle{display:none}.vc-chips{max-height:60px}.vc-panel .vc-privacy{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.vc-toggle{transition:none}.vc-toggle:hover{transform:none}}
