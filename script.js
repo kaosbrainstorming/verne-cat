@@ -149,11 +149,12 @@
         slide.poster = poster;
         slide.src = url(i);
       } else {
-        slide.src = isVideo ? poster : url(i);
+        if (isVideo) slide.src = poster;
+        else slide.dataset.deferredSrc = url(i);
         slide.alt = "";
         slide.decoding = "async";
         slide.loading = "eager";
-        if (n === 1) slide.fetchPriority = "high";
+        slide.fetchPriority = n === 1 ? "high" : "low";
       }
       slide.setAttribute("role", "img");
       slide.setAttribute("aria-label", caption(i));
@@ -164,6 +165,32 @@
     const video = slides.find(slide => slide.tagName === "VIDEO");
     const mobileMotion = slides.find(slide => slide.classList.contains("ve-mobile-motion"));
     let motionStartedAt = 0;
+    let waitingForSlide = false;
+
+    // Prioriza la portada; el resto se solicita antes de necesitarlo.
+    function prepareFeatured(index, priority = "low") {
+      const imageIndex = featured[((index % count) + count) % count];
+      const elements = slides.filter((slide, n) => slideIndices[n] === imageIndex && slide.dataset.deferredSrc);
+      return Promise.all(elements.map(slide => {
+        if (!slide.src) {
+          slide.fetchPriority = priority;
+          slide.src = slide.dataset.deferredSrc;
+        }
+        if (slide.complete) return Promise.resolve();
+        return new Promise(resolve => {
+          let fallback;
+          const done = () => {
+            clearTimeout(fallback);
+            slide.removeEventListener("load", done);
+            slide.removeEventListener("error", done);
+            resolve();
+          };
+          slide.addEventListener("load", done, {once:true});
+          slide.addEventListener("error", done, {once:true});
+          fallback = setTimeout(done, 8000);
+        });
+      }));
+    }
 
     const dots = featured.map((i, n) => {
       const dot = document.createElement("button");
@@ -194,10 +221,13 @@
       restart();
     }
 
-    function show(n, direction = 0) {
-      if (moving) return;
+    async function show(n, direction = 0) {
+      if (moving || waitingForSlide) return;
       const next = ((n % count) + count) % count;
       if (next === active) return;
+      waitingForSlide = true;
+      await prepareFeatured(next, "high");
+      waitingForSlide = false;
       let target = next + 1;
       if (direction > 0 && active === count - 1 && next === 0) target = count + 1;
       if (direction < 0 && active === 0 && next === count - 1) target = 0;
@@ -227,7 +257,7 @@
 
     function restart() {
       clearTimeout(timer);
-      if (moving) return;
+      if (moving || waitingForSlide) return;
       const activeVideo = video && slides[active + 1] === video;
       const activeMotion = mobileMotion && slides[active + 1] === mobileMotion;
       if (video && !activeVideo) {
@@ -243,11 +273,13 @@
         if (video) video.pause();
         return;
       }
+      // En la diapositiva inicial, la animación se solicita primero.
       if (activeMotion) {
         if (mobileMotion.src !== mobileMotionURL) {
           motionStartedAt = 0;
           mobileMotion.src = mobileMotionURL;
         }
+        if (motionStartedAt) prepareFeatured(active + 1);
         if (canAdvance()) {
           const remaining = motionStartedAt ? Math.max(100, 10000 - (Date.now() - motionStartedAt)) : 20000;
           timer = setTimeout(() => show(active + 1, 1), remaining);
@@ -259,11 +291,12 @@
           if (canAdvance()) timer = setTimeout(() => show(active + 1, 1), 250);
         } else {
           video.autoplay = true;
-          video.play().catch(() => {});
+          video.play().then(() => prepareFeatured(active + 1)).catch(() => prepareFeatured(active + 1));
           // Respaldo si el navegador no puede reproducir el archivo.
           if (canAdvance()) timer = setTimeout(() => show(active + 1, 1), 15000);
         }
       } else if (canAdvance()) {
+        prepareFeatured(active + 1);
         timer = setTimeout(() => show(active + 1, 1), delay);
       }
     }
@@ -365,10 +398,11 @@
       card.className = "ve-card";
       if (clone) card.setAttribute("aria-hidden", "true");
       const img = document.createElement("img");
-      img.src = new URL("images/process/" + file, root).href;
       img.alt = clone ? "" : t(es, english, catalan);
-      img.loading = "eager";
+      img.loading = "lazy";
+      img.fetchPriority = "low";
       img.decoding = "async";
+      img.src = new URL("images/process/" + file, root).href;
       card.append(img);
       galleryTrack.append(card);
       return card;

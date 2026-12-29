@@ -2,38 +2,122 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.verne.cat/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/"/>
   </url>
   <url>
     <loc>https://www.verne.cat/ca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/"/>
   </url>
   <url>
     <loc>https://www.verne.cat/en/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/"/>
   </url>
   <url>
     <loc>https://www.verne.cat/contactos.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/contactos.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/contacte.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/contactos.html"/>
   </url>
   <url>
     <loc>https://www.verne.cat/ca/contacte.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/contactos.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/contacte.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/contactos.html"/>
   </url>
   <url>
     <loc>https://www.verne.cat/en/contact.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/contactos.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/contacte.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/contactos.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/diseno-mecanico.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/diseno-mecanico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/disseny-mecanic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/mechanical-design.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/diseno-mecanico.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/ca/disseny-mecanic.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/diseno-mecanico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/disseny-mecanic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/mechanical-design.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/diseno-mecanico.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/en/mechanical-design.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/diseno-mecanico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/disseny-mecanic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/mechanical-design.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/diseno-mecanico.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/analisis-estructural-cfd.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/analisis-estructural-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/analisi-estructural-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/structural-analysis-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/analisis-estructural-cfd.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/ca/analisi-estructural-cfd.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/analisis-estructural-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/analisi-estructural-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/structural-analysis-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/analisis-estructural-cfd.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/en/structural-analysis-cfd.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/analisis-estructural-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/analisi-estructural-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/structural-analysis-cfd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/analisis-estructural-cfd.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/automatizacion-software.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/automatizacion-software.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/automatitzacio-programari.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/automation-software.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/automatizacion-software.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/ca/automatitzacio-programari.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/automatizacion-software.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/automatitzacio-programari.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/automation-software.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/automatizacion-software.html"/>
+  </url>
+  <url>
+    <loc>https://www.verne.cat/en/automation-software.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.verne.cat/automatizacion-software.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.verne.cat/ca/automatitzacio-programari.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.verne.cat/en/automation-software.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.verne.cat/automatizacion-software.html"/>
   </url>
 </urlset>
