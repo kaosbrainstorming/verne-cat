@@ -20,7 +20,9 @@
     ["preview5.JPG", "Modelo CAD — detalle 5", "CAD model — detail 5", "Model CAD — detall 5"],
     ["Vista_8.JPG", "Modelo CAD — vista 8", "CAD model — view 8", "Model CAD — vista 8"],
     ["Vista_6.JPG", "Modelo CAD — vista 6", "CAD model — view 6", "Model CAD — vista 6"],
-    ["preview6.JPG", "Modelo CAD — detalle 6", "CAD model — detail 6", "Model CAD — detall 6"]
+    ["preview6.JPG", "Modelo CAD — detalle 6", "CAD model — detail 6", "Model CAD — detall 6"],
+    ["mecanismo-cad-1.jpg", "Conjunto mecánico — vista general", "Mechanical assembly — overview", "Conjunt mecànic — vista general"],
+    ["mecanismo-cad-2.jpg", "Conjunto mecánico — vista de detalle", "Mechanical assembly — detail view", "Conjunt mecànic — vista de detall"]
   ];
   const url = i => new URL("images/" + images[i][0], root).href;
   const caption = i => images[i][ca ? 3 : en ? 2 : 1];
@@ -91,8 +93,8 @@
     `;
     document.head.append(style);
 
-    // Portada: cuatro imágenes representativas, con rotación cada 6 segundos.
-    const featured = [0, 1, 3, 4];
+    // Portada: seis imágenes representativas, con rotación cada 6 segundos.
+    const featured = [0, 1, 3, 4, 12, 13];
     const carousel = document.createElement("div");
     carousel.className = "ve-carousel";
     carousel.setAttribute("role", "region");
