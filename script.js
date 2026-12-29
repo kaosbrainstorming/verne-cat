@@ -23,7 +23,8 @@
     ["preview6.JPG", "Modelo CAD — detalle 6", "CAD model — detail 6", "Model CAD — detall 6"],
     ["mecanismo-cad-1.jpg", "Conjunto mecánico — vista general", "Mechanical assembly — overview", "Conjunt mecànic — vista general"],
     ["mecanismo-cad-2.jpg", "Conjunto mecánico — vista de detalle", "Mechanical assembly — detail view", "Conjunt mecànic — vista de detall"],
-    ["mecanismo-fabricado.jpg", "Conjunto mecánico fabricado", "Manufactured mechanical assembly", "Conjunt mecànic fabricat"]
+    ["mecanismo-fabricado.jpg", "Conjunto mecánico fabricado", "Manufactured mechanical assembly", "Conjunt mecànic fabricat"],
+    ["inspeccion-superficial.mp4", "Vídeo de inspección superficial automatizada", "Automated surface inspection video", "Vídeo d'inspecció superficial automatitzada"]
   ];
   const url = i => new URL("images/" + images[i][0], root).href;
   const caption = i => images[i][ca ? 3 : en ? 2 : 1];
@@ -94,8 +95,8 @@
     `;
     document.head.append(style);
 
-    // Portada: siete imágenes representativas, con rotación cada 6 segundos.
-    const featured = [0, 4, 1, 3, 12, 13, 14];
+    // Portada: siete imágenes a 6 s y un vídeo que se reproduce completo.
+    const featured = [0, 4, 1, 3, 12, 13, 14, 15];
     const carousel = document.createElement("div");
     carousel.className = "ve-carousel";
     carousel.setAttribute("role", "region");
@@ -126,20 +127,33 @@
 
     // Copias de los extremos para un bucle continuo en ambas direcciones.
     const slideIndices = [featured[count - 1], ...featured, featured[0]];
+    const poster = new URL("images/inspeccion-superficial.jpg", root).href;
     const slides = slideIndices.map((i, n) => {
-      const img = document.createElement("img");
-      img.className = "ve-slide";
-      img.src = url(i);
-      img.alt = "";
-      img.decoding = "async";
-      img.loading = "eager";
-      img.setAttribute("role", "img");
-      img.setAttribute("aria-label", caption(i));
-      img.setAttribute("aria-hidden", n === 1 ? "false" : "true");
-      if (n === 1) img.fetchPriority = "high";
-      track.append(img);
-      return img;
+      const isVideo = images[i][0].endsWith(".mp4");
+      const isClone = n === 0 || n === count + 1;
+      const slide = document.createElement(isVideo && !isClone ? "video" : "img");
+      slide.className = "ve-slide" + (isVideo ? " ve-video" : "");
+      if (isVideo && !isClone) {
+        slide.src = url(i);
+        slide.poster = poster;
+        slide.muted = true;
+        slide.defaultMuted = true;
+        slide.playsInline = true;
+        slide.preload = "auto";
+      } else {
+        slide.src = isVideo ? poster : url(i);
+        slide.alt = "";
+        slide.decoding = "async";
+        slide.loading = "eager";
+        if (n === 1) slide.fetchPriority = "high";
+      }
+      slide.setAttribute("role", "img");
+      slide.setAttribute("aria-label", caption(i));
+      slide.setAttribute("aria-hidden", n === 1 ? "false" : "true");
+      track.append(slide);
+      return slide;
     });
+    const video = slides.find(slide => slide.tagName === "VIDEO");
 
     const dots = featured.map((i, n) => {
       const dot = document.createElement("button");
@@ -167,6 +181,7 @@
       clearTimeout(finishTimer);
       if (position === 0 || position === count + 1) snap(active + 1);
       moving = false;
+      restart();
     }
 
     function show(n, direction = 0) {
@@ -183,6 +198,7 @@
       // pero no desactiva el avance automático de las imágenes.
       if (reducedMotion.matches) {
         snap(active + 1);
+        restart();
         return;
       }
       moving = true;
@@ -195,14 +211,41 @@
       finishTimer = setTimeout(finish, duration + 120);
     }
 
+    function canAdvance() {
+      return !document.hidden && !carousel.querySelector(":focus-visible");
+    }
+
     function restart() {
-      clearInterval(timer);
-      // El puntero sobre la imagen ya no detiene la reproducción.
-      // Se pausa solo cuando la pestaña está oculta o hay foco de teclado.
-      if (!document.hidden && !carousel.querySelector(":focus-visible")) {
-        timer = setInterval(() => show(active + 1, 1), delay);
+      clearTimeout(timer);
+      if (moving) return;
+      const activeVideo = video && slides[active + 1] === video;
+      if (video && !activeVideo) {
+        video.pause();
+        if (video.currentTime > 0) video.currentTime = 0;
+      }
+      if (document.hidden) {
+        if (video) video.pause();
+        return;
+      }
+      if (activeVideo) {
+        if (video.ended) {
+          if (canAdvance()) timer = setTimeout(() => show(active + 1, 1), 250);
+        } else {
+          video.play().catch(() => {});
+          // Respaldo si el navegador no puede reproducir el archivo.
+          if (canAdvance()) timer = setTimeout(() => show(active + 1, 1), 15000);
+        }
+      } else if (canAdvance()) {
+        timer = setTimeout(() => show(active + 1, 1), delay);
       }
     }
+
+    if (video) video.addEventListener("ended", () => {
+      if (!moving && slides[active + 1] === video && canAdvance()) {
+        clearTimeout(timer);
+        show(active + 1, 1);
+      }
+    });
 
     track.addEventListener("transitionend", e => {
       if (e.target === track && e.propertyName === "transform") finish();

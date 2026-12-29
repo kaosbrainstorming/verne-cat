@@ -315,3 +315,8 @@ main .ve-gallery .ve-project-track .ve-card {
 
 /* R22 — proteger también el número de la tarjeta al elevar la marca. */
 .service-grid .service-no {background:var(--service-paper);box-shadow:2px 0 var(--service-paper),-2px 0 var(--service-paper);}
+
+/* R29 — vídeo de inspección: mostrar el fotograma completo sin distorsión. */
+main > .ve-banner .ve-track .ve-video {
+    object-fit: contain; object-position: center center; background: #303438;
+}
