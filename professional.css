@@ -316,8 +316,13 @@ main .ve-gallery .ve-project-track .ve-card {
 /* R22 — proteger también el número de la tarjeta al elevar la marca. */
 .service-grid .service-no {background:var(--service-paper);box-shadow:2px 0 var(--service-paper),-2px 0 var(--service-paper);}
 
-/* R29 — vídeo de inspección: mostrar el fotograma completo sin distorsión. */
+/* R31 — vídeo ampliado con recorte vertical, conservando las proporciones. */
 main > .ve-banner .ve-track .ve-video {
-    object-fit: contain; object-position: center center;
+    box-sizing: border-box;
+    padding-inline: 19%;
+    object-fit: cover; object-position: center 14%;
     background: #303438 url('images/inspeccion-fondo.jpg') center / cover no-repeat;
+}
+@media (max-width: 620px) {
+    main > .ve-banner .ve-track .ve-video { padding-inline: 7%; }
 }

@@ -95,8 +95,8 @@
     `;
     document.head.append(style);
 
-    // Portada: siete imágenes a 6 s y un vídeo que se reproduce completo.
-    const featured = [0, 4, 1, 3, 12, 13, 14, 15];
+    // Portada: vídeo inicial completo seguido por siete imágenes a 6 s.
+    const featured = [15, 0, 4, 1, 3, 12, 13, 14];
     const carousel = document.createElement("div");
     carousel.className = "ve-carousel";
     carousel.setAttribute("role", "region");
